@@ -357,6 +357,96 @@ input:checked+.toggle-slider::before{transform:translateX(24px);}
   .hand-svg{width:150px !important;height:178px !important;}
 }
 </style>
+<style>
+/* 그로바인 보라 — 이 화면에서는 헤더와 배경도 보라로 바뀐다 */
+:root{--gv:#5B3BA0;--gv2:#7E57C2;--gv3:#B39DDB;--gvl:#F4EFFC;--gvb:#DCCFF0;--vine:#4E9A63;--vinel:#E3F4E7;--sun:#FFD66B;--cmbad:#D64545;--cmbadl:#FDE8E8;}
+body.cm-mode{background:#F7F3FD;background-image:radial-gradient(circle at 10% 20%,rgba(126,87,194,.10) 0%,transparent 50%),radial-gradient(circle at 90% 80%,rgba(78,154,99,.08) 0%,transparent 50%);}
+body.cm-mode header{background:linear-gradient(135deg,var(--gv2) 0%,var(--gv) 100%);box-shadow:0 4px 20px rgba(91,59,160,.35);}
+body.cm-mode .floaties{display:none;}
+body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(--gv));}
+.cm-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;cursor:pointer;font-family:inherit;color:#fff;
+  background:linear-gradient(135deg,var(--gv2),var(--gv));border-radius:22px;padding:16px 20px;box-shadow:0 6px 18px rgba(91,59,160,.3);}
+.cm-entry .ic{font-size:2.4rem;line-height:1}.cm-entry b{display:block;font-size:1.3rem;font-weight:900}.cm-entry span{font-size:.9rem;font-weight:700;opacity:.92}
+.cm-entry .go{margin-left:auto;background:#fff;color:var(--gv);border-radius:20px;padding:8px 16px;font-weight:900;font-size:.95rem;white-space:nowrap}
+#cmPage{color:#3A2A55}
+#cmPage .cm-card{background:#fff;border:3px solid var(--gvb);border-radius:24px;padding:clamp(16px,3.5vw,28px);margin-bottom:12px}
+#cmPage .cm-h{font-size:1.5rem;font-weight:900;color:var(--gv);margin:0 0 4px}
+#cmPage .cm-sub{font-weight:700;color:#7A6A93;margin:0}
+.cm-btn{font-family:inherit;font-weight:900;font-size:1rem;border:none;border-radius:22px;padding:11px 20px;min-height:46px;cursor:pointer;transition:transform .12s}
+.cm-btn:active{transform:scale(.95)}.cm-btn:disabled{opacity:.35;cursor:default}
+.cm-main{background:linear-gradient(135deg,var(--gv2),var(--gv));color:#fff;box-shadow:0 4px 14px rgba(91,59,160,.35)}
+.cm-soft{background:var(--gvl);color:var(--gv)}.cm-say{background:#fff;border:2.5px solid var(--gv3);color:var(--gv)}
+.cm-btn:focus-visible,.cm-opt:focus-visible,.cm-fc:focus-visible,.cm-tile:focus-visible,.cm-chip:focus-visible,.cm-day:focus-visible{outline:3px solid var(--vine);outline-offset:2px}
+.cm-tabs{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.cm-tab{font-family:inherit;font-weight:900;border:2.5px solid var(--gvb);background:#fff;color:#7A6A93;border-radius:16px;padding:8px 16px;cursor:pointer}
+.cm-tab.on{background:var(--gv);border-color:var(--gv);color:#fff}.cm-tab:disabled{cursor:default;opacity:.55}
+.cm-weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cm-week{border:2.5px solid var(--gvb);border-radius:20px;padding:14px;background:var(--gvl)}
+.cm-week.lock{opacity:.5;background:#fff}
+.cm-week h3{margin:0 0 2px;font-size:1.05rem;color:var(--gv);font-weight:900}.cm-week .tp{font-size:.85rem;font-weight:800;color:#7A6A93;margin-bottom:8px}
+.cm-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cm-day{font-family:inherit;text-align:left;border:2px solid var(--gvb);background:#fff;border-radius:14px;padding:8px 10px;cursor:pointer;color:#3A2A55;font-weight:800;font-size:.85rem;min-height:52px}
+.cm-day small{display:block;font-weight:700;color:#8C7BA6;font-size:.75rem}
+.cm-day.done{border-color:#9FD3AE;background:var(--vinel)}.cm-day.done small{color:var(--vine)}
+.cm-day.next{border-color:var(--gv);box-shadow:0 0 0 3px rgba(91,59,160,.2)}
+.cm-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cm-top .t{font-weight:900;color:var(--gv);font-size:1.1rem}
+.cm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cm-chip{font-family:inherit;font-weight:800;font-size:.78rem;border:2px solid var(--gvb);background:#fff;color:#8C7BA6;border-radius:18px;padding:5px 10px;min-height:32px;cursor:pointer}
+.cm-chip.on{background:var(--gv);border-color:var(--gv);color:#fff}.cm-chip.done{background:var(--vinel);border-color:#9FD3AE;color:var(--vine)}
+.cm-chip:disabled{cursor:default;opacity:.5}
+#cmStage{min-height:420px;display:flex;flex-direction:column;gap:14px;position:relative}
+.cm-tag{align-self:flex-start;font-weight:900;font-size:.85rem;color:var(--gv);background:var(--gvl);border-radius:18px;padding:4px 12px}
+.cm-how{font-weight:800;color:#7A6A93;margin:0}
+.cm-hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.cm-big{font-weight:900;font-size:clamp(2.4rem,8vw,4rem);line-height:1;color:var(--gv)}
+.cm-mid{font-weight:900;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.2;color:var(--gv);text-align:center;text-wrap:balance}
+.cm-ko{font-weight:900;font-size:1.45rem;color:var(--vine)}
+.cm-def{font-weight:800;color:#8C7BA6}
+.cm-em{font-size:3.4rem;line-height:1}
+.cm-line{text-align:center;background:#FFF6D6;border-radius:16px;padding:12px 16px;font-weight:800;font-size:1.15rem}
+.cm-line b{color:var(--gv);text-decoration:underline 3px var(--gv3);text-underline-offset:4px}
+.cm-sit{background:var(--gvl);border-radius:16px;padding:12px 16px;font-weight:800;text-align:center}
+.cm-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cm-c{justify-content:center}
+.cm-nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+.cm-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cm-opts.one{grid-template-columns:minmax(0,1fr)}
+.cm-opt{font-family:inherit;font-weight:900;font-size:1.3rem;background:#fff;border:3px solid var(--gvb);border-radius:18px;padding:14px 10px;min-height:62px;color:#3A2A55;cursor:pointer}
+.cm-opts.one .cm-opt{font-size:1.1rem;text-align:left;padding:13px 18px}
+.cm-opt.ok{background:var(--vinel);border-color:var(--vine);color:var(--vine)}.cm-opt.bad{background:var(--cmbadl);border-color:var(--cmbad);color:var(--cmbad);opacity:.7}
+.cm-hint{text-align:center;font-weight:900;color:var(--gv);min-height:1.5em;margin:0}
+.cm-listen{font-size:2.5rem;width:104px;height:104px;border-radius:50%;border:4px solid var(--gv3);background:#fff;cursor:pointer;align-self:center}
+.cm-disp{text-align:center;font-weight:900;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.3;letter-spacing:3px;color:#CDBFE0;word-break:break-word}
+.cm-disp .g{color:var(--vine)}.cm-disp .cur{color:var(--gv);text-decoration:underline 4px var(--gv2);text-underline-offset:6px}.cm-disp .p,.cm-disp .fix{color:var(--gv)}
+.cm-bl{display:inline-block;min-width:.8em;border-bottom:4px solid var(--gv2);color:var(--gv2);margin:0 2px}
+.cm-bl.fill{color:var(--vine);border-color:var(--vine)}.cm-bl.cur{background:var(--gvl);border-radius:6px 6px 0 0}
+#cmTi{font-family:inherit;font-weight:900;font-size:1.5rem;text-align:center;letter-spacing:3px;padding:10px 14px;border:3px solid var(--gvb);border-radius:18px;width:100%;color:#3A2A55;outline:none}
+#cmTi:focus{border-color:var(--gv2);box-shadow:0 0 0 4px rgba(126,87,194,.2)}
+.cm-shake{animation:shake .3s}
+.cm-fh{text-align:center;font-weight:900;color:var(--gv);margin:0;min-height:1.5em}
+#cmKbSlot .keyboard-section{border:none;box-shadow:none;padding:0;margin:0;background:transparent}
+#cmKbSlot .hand-svg{width:130px;height:155px}
+#cmKbSlot .hand-guide-wrap{gap:24px;padding-top:4px}
+.cm-flip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cm-fc{font-family:inherit;aspect-ratio:3/4;border-radius:16px;border:3px solid var(--gv3);background:linear-gradient(135deg,var(--gv3),var(--gvl));font-weight:900;font-size:1.05rem;color:var(--gv);cursor:pointer;padding:4px;word-break:keep-all}
+.cm-fc.open{background:#fff}.cm-fc.ko{color:var(--vine)}.cm-fc.got{background:var(--vinel);border-color:var(--vine);color:var(--vine)}
+.cm-train{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;justify-content:center}
+.cm-car{min-width:70px;padding:10px 12px;border-radius:12px 12px 6px 6px;background:#F1ECF7;border:3px dashed #D3C3E8;font-weight:900;font-size:1.1rem;text-align:center;position:relative}
+.cm-car::after{content:"● ●";position:absolute;left:0;right:0;bottom:-16px;font-size:.7rem;color:#A58BB5;letter-spacing:10px}
+.cm-car.on{background:#FFF1C2;border:3px solid #F0C24B;color:var(--gv)}
+.cm-engine{font-size:2.3rem;line-height:1}
+.cm-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.cm-tile{font-family:inherit;font-weight:900;font-size:1.2rem;background:#fff;border:3px solid var(--gv3);border-radius:16px;padding:10px 16px;min-height:50px;cursor:pointer;color:var(--gv)}
+.cm-tile.used{visibility:hidden}
+.cm-center{margin:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.cm-center h2{margin:0;font-size:1.8rem;font-weight:900;color:var(--gv);line-height:1.2}
+.cm-stamp{width:150px;height:150px;border-radius:50%;border:6px double var(--gv);color:var(--gv);display:grid;place-items:center;font-weight:900;font-size:1.3rem;line-height:1.15;transform:rotate(-12deg);animation:cmStamp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cmStamp{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+.cm-note{font-size:.82rem;font-weight:800;color:#8C7BA6;text-align:center;margin:0}
+.cm-miss{background:var(--cmbadl);border-radius:16px;padding:10px 14px;font-weight:800;color:var(--cmbad)}
+.cm-pts{font-weight:900;color:var(--vine);font-size:1.2rem}
+@media(max-width:600px){#cmKbSlot .keyboard-section{zoom:.7}.cm-opts{grid-template-columns:minmax(0,1fr)}.cm-flip{grid-template-columns:repeat(4,minmax(0,1fr))}#cmKbSlot .hand-svg{width:96px;height:115px}#cmStage{min-height:360px}.cm-entry .go{display:none}}
+@media(prefers-reduced-motion:reduce){.cm-stamp,.cm-shake{animation:none}}
+</style>
 </head>
 <body>
 <div class="floaties" id="floaties"></div>
@@ -427,7 +517,7 @@ input:checked+.toggle-slider::before{transform:translateX(24px);}
 
 <!-- ══ 홈 ══ -->
 <!-- ★ 버전 표시 — 태블릿이 최신 버전인지 한눈에 확인용 ★ -->
-<div id="versionBadge" onclick="checkForUpdate(false)" title="눌러서 업데이트 확인" style="position:fixed;right:6px;bottom:6px;z-index:9999;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:10px;cursor:pointer;">v3.4</div>
+<div id="versionBadge" onclick="checkForUpdate(false)" title="눌러서 업데이트 확인" style="position:fixed;right:6px;bottom:6px;z-index:9999;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:10px;cursor:pointer;">v3.5</div>
 <div id="syncBadge" onclick="flushPendingEvents(true)" title="눌러서 다시 저장 시도"></div>
 
 <div id="homePage" class="page active">
@@ -527,6 +617,9 @@ input:checked+.toggle-slider::before{transform:translateX(24px);}
       <button class="btn btn-sm" style="background:var(--yw2);color:#8B6914;" onclick="openLeaderboard()">🏆 순위 보기</button>
       <button class="btn btn-sm" style="background:var(--bg2);" onclick="openBadgesPage()">🎖 내 배지</button>
     </div>
+  </div>
+  <div class="card" style="padding:12px;">
+    <button class="cm-entry" type="button" onclick="cmOpen()"><span class="ic">📘</span><span><b>교육부 지정 800단어</b><span>청크 마스터 · 단어와 회화 표현을 하루 한 Day씩</span></span><span class="go">공부하러 가기 ▶</span></button>
   </div>
   <div class="card">
     <div class="card-title">📚 단어 세트 선택</div>
@@ -831,6 +924,13 @@ input:checked+.toggle-slider::before{transform:translateX(24px);}
 </div>
 
 <!-- ══ 관리자 ══ -->
+<!-- ══ 청크마스터 ══ -->
+<div id="cmPage" class="page">
+  <div class="now-playing-bar" id="nowPlayingCM"></div>
+  <div id="cmMain"></div>
+</div>
+
+
 <div id="adminPage" class="page">
   <div class="card">
     <div class="card-title">⚙️ 관리자 — 단어 세트 관리</div>
@@ -1822,12 +1922,12 @@ function updateNowPlayingBars(){
   const html = currentStudent
     ? `<span class="npb-label">지금 연습 중</span> 🙋 ${currentStudent} <button class="npb-switch" onclick="showStudentPicker()">내가 아니에요 🔄</button>`
     : `<span class="npb-label">학생을 선택해 주세요</span> <button class="npb-switch" onclick="showStudentPicker()">🙋 이름 고르기</button>`;
-  ['nowPlayingP','nowPlayingS','nowPlayingStage','nowPlayingR'].forEach(id=>{
+  ['nowPlayingP','nowPlayingS','nowPlayingStage','nowPlayingR','nowPlayingCM'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.innerHTML=html;
   });
 }
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');updateNowPlayingBars();}
+function showPage(id){if(id!=='cmPage'&&typeof cmReturnKb==='function')cmReturnKb();document.body.classList.toggle('cm-mode',id==='cmPage');if(id==='homePage')try{cmAfterPick=false}catch(e){}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');updateNowPlayingBars();}
 function goHome(){stopRainGame();stopRepeatSpeak();closePopup();showPage('homePage');renderHome();}
 
 function renderHome(){
@@ -1853,6 +1953,7 @@ function onWordSetClick(idx){
   beginStageFlow(idx);
 }
 function showStudentPicker(){
+  try{if(document.getElementById('cmPage').classList.contains('active'))cmAfterPick=true;}catch(e){}
   showPage('studentPickPage');
   renderStudentPickGrid();
   loadStudentsFromCloud().then(()=>{
@@ -1880,7 +1981,8 @@ function applySelectedStudent(name){
   localStorage.setItem('typingStudent',name);
   refreshProgress(name).then(()=>{
     updateStudentBar();
-    if(pendingSetIdx!=null){const idx=pendingSetIdx;pendingSetIdx=null;beginStageFlow(idx);}
+    if(cmAfterPick){cmAfterPick=false;showPage('cmPage');cmHome();}
+    else if(pendingSetIdx!=null){const idx=pendingSetIdx;pendingSetIdx=null;beginStageFlow(idx);}
     else{goHome();}
   });
 }
@@ -2879,7 +2981,7 @@ function rainFinish(win){
 }
 
 /* ★★★ 자동 업데이트 ★★★ */
-const APP_VERSION='v3.4';
+const APP_VERSION='v3.5';
 let updateChecking=false;
 async function checkForUpdate(auto){
   if(updateChecking) return;
@@ -2957,6 +3059,265 @@ function init(){
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden){checkForUpdate(true);autoSync();} });
 }
 init();
+</script>
+<script>
+/* ══════════ 청크마스터 데이터 (Canva 「청크 마스터 Phase 2 (Week 1-8 통합)」 기준) ══════════ */
+const CM={"W": [{"topic": "요청하기", "days": [{"title": "Can You Help Me?", "chunks": [{"en": "Can you help me?", "ko": "도와줄 수 있어요?", "em": "🙋", "sit": "숙제가 너무 어려워요. 친구에게 도와 달라고 해요."}, {"en": "Can you come here?", "ko": "여기 와줄 수 있어요?", "em": "👋", "sit": "멀리 있는 친구에게 이쪽으로 와 달라고 해요."}, {"en": "Can you give me that?", "ko": "그것 좀 줄 수 있어요?", "em": "✂️", "sit": "친구 책상 위에 있는 가위가 필요해요."}, {"en": "Can you wait for me?", "ko": "나를 기다려 줄 수 있어요?", "em": "👟", "sit": "신발 끈을 묶는데 친구가 먼저 가려고 해요."}, {"en": "Can you say it again?", "ko": "다시 말해줄 수 있어요?", "em": "👂", "sit": "선생님 말씀을 잘 못 들었어요."}], "words": [{"en": "can", "def": "able to do it", "ko": "~할 수 있다", "ex": "Can you help me?"}, {"en": "you", "def": "the person I talk to", "ko": "너, 당신", "ex": "Can you come here?"}, {"en": "help", "def": "do things for others", "ko": "돕다", "ex": "Can you help me?"}, {"en": "come", "def": "move closer to me", "ko": "오다", "ex": "Can you come here?"}, {"en": "here", "def": "this place", "ko": "여기", "ex": "Can you come here?"}, {"en": "give", "def": "hand it to someone", "ko": "주다", "ex": "Can you give me that?"}, {"en": "wait", "def": "stay and not go yet", "ko": "기다리다", "ex": "Can you wait for me?"}]}, {"title": "Please!", "chunks": [{"en": "Please help me!", "ko": "도와주세요!", "em": "🙏", "sit": "무거운 짐을 혼자서는 못 들겠어요."}, {"en": "Please be quiet!", "ko": "조용히 해주세요!", "em": "🤫", "sit": "책을 읽는데 옆 친구가 너무 시끄러워요."}, {"en": "Please come here!", "ko": "여기 와주세요!", "em": "👋", "sit": "동생에게 이쪽으로 와 달라고 부탁해요."}, {"en": "Please say it slowly!", "ko": "천천히 말해주세요!", "em": "🐢", "sit": "원어민 선생님 말이 너무 빨라요."}, {"en": "Please wait a moment!", "ko": "잠깐만 기다려 주세요!", "em": "⏳", "sit": "친구가 부르는데 아직 가방을 싸는 중이에요."}], "words": [{"en": "please", "def": "a nice word to ask", "ko": "~해 주세요", "ex": "Please help me!"}, {"en": "quiet", "def": "no loud sound", "ko": "조용한", "ex": "Please be quiet!"}, {"en": "moment", "def": "a very short time", "ko": "잠깐", "ex": "Please wait a moment!"}, {"en": "slowly", "def": "not fast", "ko": "천천히", "ex": "Please say it slowly!"}, {"en": "say", "def": "use words to talk", "ko": "말하다", "ex": "Please say it slowly!"}, {"en": "be", "def": "is, am, are", "ko": "~이 되다", "ex": "Please be quiet!"}, {"en": "again", "def": "one more time", "ko": "다시", "ex": "Can you say it again?"}]}, {"title": "I Need Help!", "chunks": [{"en": "I need your help!", "ko": "당신의 도움이 필요해요!", "em": "🤝", "sit": "혼자서는 퍼즐을 못 맞추겠어요."}, {"en": "Can you bring that to me?", "ko": "저것을 가져다 줄 수 있어요?", "em": "📦", "sit": "교실 뒤에 있는 내 공책을 친구가 가져다 주면 좋겠어요."}, {"en": "Please open the door!", "ko": "문을 열어주세요!", "em": "🚪", "sit": "양손에 짐이 가득해서 문을 못 열어요."}, {"en": "Can you turn it off?", "ko": "그것을 꺼줄 수 있어요?", "em": "💡", "sit": "잠자려는데 불이 켜져 있어요."}, {"en": "Let me try!", "ko": "제가 해볼게요!", "em": "💪", "sit": "친구가 하는 줄넘기를 나도 해보고 싶어요."}], "words": [{"en": "bring", "def": "carry it here", "ko": "가져오다", "ex": "Can you bring that to me?"}, {"en": "open", "def": "make it not closed", "ko": "열다", "ex": "Please open the door!"}, {"en": "door", "def": "we walk through it", "ko": "문", "ex": "Please open the door!"}, {"en": "turn off", "def": "stop a light or TV", "ko": "끄다", "ex": "Can you turn it off?"}, {"en": "let", "def": "say it is okay", "ko": "~하게 하다", "ex": "Let me try!"}, {"en": "try", "def": "do it and see", "ko": "해 보다", "ex": "Let me try!"}, {"en": "your", "def": "it belongs to you", "ko": "너의", "ex": "I need your help!"}]}]}, {"topic": "허락 구하기", "days": [{"title": "Can I?", "chunks": [{"en": "Can I go now?", "ko": "지금 가도 돼요?", "em": "🚶", "sit": "숙제를 다 끝내서 이제 집에 가고 싶어요."}, {"en": "Can I have one?", "ko": "하나 가져도 돼요?", "em": "🍪", "sit": "친구가 쿠키를 나눠 주고 있어요."}, {"en": "Can I try it?", "ko": "그것을 해봐도 돼요?", "em": "🪀", "sit": "친구의 새 장난감을 나도 한번 해보고 싶어요."}, {"en": "Can I use this?", "ko": "이것을 사용해도 돼요?", "em": "✏️", "sit": "선생님 책상 위의 색연필을 쓰고 싶어요."}, {"en": "Can I open the window?", "ko": "창문을 열어도 돼요?", "em": "🪟", "sit": "교실이 너무 더워요."}], "words": [{"en": "can", "def": "able to do it", "ko": "~해도 된다", "ex": "Can I go now?"}, {"en": "go", "def": "move to a place", "ko": "가다", "ex": "Can I go now?"}, {"en": "now", "def": "at this time", "ko": "지금", "ex": "Can I go now?"}, {"en": "have", "def": "get or keep it", "ko": "가지다", "ex": "Can I have one?"}, {"en": "try", "def": "do it and see", "ko": "해 보다", "ex": "Can I try it?"}, {"en": "use", "def": "work with it", "ko": "사용하다", "ex": "Can I use this?"}, {"en": "window", "def": "glass in a wall", "ko": "창문", "ex": "Can I open the window?"}]}, {"title": "May I?", "chunks": [{"en": "May I come in?", "ko": "들어와도 될까요?", "em": "🚪", "sit": "교무실 문 앞에 서 있어요. 들어가도 되는지 여쭤봐요."}, {"en": "May I ask a question?", "ko": "질문해도 될까요?", "em": "🙋", "sit": "수업 중에 궁금한 게 생겼어요."}, {"en": "May I sit here?", "ko": "여기 앉아도 될까요?", "em": "🪑", "sit": "식당에서 친구 옆자리가 비어 있어요."}, {"en": "May I borrow your pencil?", "ko": "연필을 빌려도 될까요?", "em": "✏️", "sit": "필통을 집에 두고 왔어요."}, {"en": "May I go to the bathroom?", "ko": "화장실에 가도 될까요?", "em": "🚻", "sit": "수업 중에 화장실이 급해요."}], "words": [{"en": "may", "def": "a nice way to say can", "ko": "~해도 될까요", "ex": "May I come in?"}, {"en": "in", "def": "inside", "ko": "안에", "ex": "May I come in?"}, {"en": "ask", "def": "say a question", "ko": "묻다", "ex": "May I ask a question?"}, {"en": "question", "def": "you ask it to learn", "ko": "질문", "ex": "May I ask a question?"}, {"en": "sit", "def": "put your bottom down", "ko": "앉다", "ex": "May I sit here?"}, {"en": "borrow", "def": "take now, give back", "ko": "빌리다", "ex": "May I borrow your pencil?"}, {"en": "bathroom", "def": "the toilet room", "ko": "화장실", "ex": "May I go to the bathroom?"}]}, {"title": "Yes, You Can!", "chunks": [{"en": "Yes, you can!", "ko": "네, 해도 돼요!", "em": "✅", "sit": "동생이 내 크레파스를 써도 되냐고 물어요. 써도 괜찮아요."}, {"en": "Sorry, you can't.", "ko": "미안해요, 안 돼요.", "em": "❌", "sit": "친구가 내 일기장을 봐도 되냐고 물어요. 그건 안 돼요."}, {"en": "Of course! Go ahead!", "ko": "물론이죠! 어서 하세요!", "em": "👍", "sit": "친구가 먼저 해도 되냐고 물어요. 흔쾌히 허락해요."}, {"en": "Not right now.", "ko": "지금은 안 돼요.", "em": "⏰", "sit": "공부하는 중인데 친구가 지금 놀자고 해요. 나중엔 괜찮아요."}, {"en": "Sure, no problem!", "ko": "물론이죠, 괜찮아요!", "em": "😊", "sit": "친구가 지우개를 빌려 달라고 해요."}], "words": [{"en": "yes", "def": "the opposite of no", "ko": "네", "ex": "Yes, you can!"}, {"en": "sorry", "def": "I feel bad", "ko": "미안한", "ex": "Sorry, you can't."}, {"en": "course", "def": "(of course) yes!", "ko": "물론 (of course)", "ex": "Of course! Go ahead!"}, {"en": "ahead", "def": "(go ahead) do it!", "ko": "어서 (go ahead)", "ex": "Of course! Go ahead!"}, {"en": "right", "def": "(right now) = now", "ko": "바로 (right now)", "ex": "Not right now."}, {"en": "sure", "def": "yes, okay", "ko": "물론", "ex": "Sure, no problem!"}, {"en": "problem", "def": "something wrong", "ko": "문제", "ex": "Sure, no problem!"}]}]}, {"topic": "상대 물어보기", "days": [{"title": "Do You Like?", "chunks": [{"en": "Do you like cats?", "ko": "고양이를 좋아해요?", "em": "🐱", "sit": "친구가 고양이를 좋아하는지 궁금해요."}, {"en": "Do you like pizza?", "ko": "피자를 좋아해요?", "em": "🍕", "sit": "점심으로 피자를 시키기 전에 친구에게 물어봐요."}, {"en": "Do you like swimming?", "ko": "수영을 좋아해요?", "em": "🏊", "sit": "여름에 수영장에 같이 가고 싶어서 물어봐요."}, {"en": "Yes, I do! I love it!", "ko": "네! 정말 좋아해요!", "em": "😄", "sit": "친구가 떡볶이를 좋아하냐고 물어요. 아주 좋아해요!"}, {"en": "No, I don't. Not really.", "ko": "아니요, 별로 안 좋아해요.", "em": "😅", "sit": "친구가 오이를 좋아하냐고 물어요. 별로예요."}], "words": [{"en": "do", "def": "a helper word to ask", "ko": "(묻는 말) ~하니?", "ex": "Do you like cats?"}, {"en": "like", "def": "think it is nice", "ko": "좋아하다", "ex": "Do you like pizza?"}, {"en": "cat", "def": "a small furry pet", "ko": "고양이", "ex": "Do you like cats?"}, {"en": "pizza", "def": "round food with cheese", "ko": "피자", "ex": "Do you like pizza?"}, {"en": "swim", "def": "move in the water", "ko": "수영하다", "ex": "Do you like swimming?"}, {"en": "love", "def": "like it very much", "ko": "아주 좋아하다", "ex": "Yes, I do! I love it!"}, {"en": "really", "def": "very, for real", "ko": "정말", "ex": "No, I don't. Not really."}]}, {"title": "Do You Have?", "chunks": [{"en": "Do you have a pet?", "ko": "애완동물이 있어요?", "em": "🐾", "sit": "친구 집에 강아지나 고양이가 있는지 궁금해요."}, {"en": "Do you have a brother?", "ko": "남자 형제가 있어요?", "em": "👦", "sit": "새로 사귄 친구의 가족이 궁금해요."}, {"en": "Do you have an eraser?", "ko": "지우개가 있어요?", "em": "🧽", "sit": "글씨를 틀렸는데 지우개가 없어요."}, {"en": "Yes, I have one!", "ko": "네, 하나 있어요!", "em": "✅", "sit": "친구가 자가 있냐고 물어요. 나한테 하나 있어요."}, {"en": "No, I don't have one.", "ko": "아니요, 없어요.", "em": "🙅", "sit": "친구가 풀이 있냐고 물어요. 나한테는 없어요."}], "words": [{"en": "have", "def": "own it; it is yours", "ko": "가지고 있다", "ex": "Do you have a pet?"}, {"en": "pet", "def": "an animal at home", "ko": "반려동물", "ex": "Do you have a pet?"}, {"en": "brother", "def": "a boy in your family", "ko": "남자 형제", "ex": "Do you have a brother?"}, {"en": "eraser", "def": "it rubs out pencil", "ko": "지우개", "ex": "Do you have an eraser?"}, {"en": "one", "def": "the number 1", "ko": "하나", "ex": "Yes, I have one!"}, {"en": "an", "def": "a, before a e i o u", "ko": "하나의", "ex": "Do you have an eraser?"}, {"en": "any", "def": "some, even a little", "ko": "조금이라도", "ex": "Do you have any?"}]}, {"title": "What Do You Think?", "chunks": [{"en": "Do you know this?", "ko": "이것을 알고 있어요?", "em": "🤔", "sit": "친구에게 처음 보는 노래를 아는지 물어봐요."}, {"en": "Do you want some more?", "ko": "더 원해요?", "em": "🍽️", "sit": "친구 그릇이 비었어요. 간식을 더 줄지 물어봐요."}, {"en": "Do you need anything?", "ko": "뭔가 필요해요?", "em": "🙋", "sit": "아픈 친구를 도와주고 싶어요."}, {"en": "What do you think?", "ko": "어떻게 생각해요?", "em": "💭", "sit": "내가 그린 그림을 친구가 어떻게 생각하는지 궁금해요."}, {"en": "I think so too!", "ko": "나도 그렇게 생각해요!", "em": "👍", "sit": "친구가 이 책 정말 재밌다고 해요. 나도 같은 생각이에요."}], "words": [{"en": "know", "def": "have it in your head", "ko": "알다", "ex": "Do you know this?"}, {"en": "more", "def": "a bit extra", "ko": "더", "ex": "Do you want some more?"}, {"en": "anything", "def": "any thing at all", "ko": "무엇이든", "ex": "Do you need anything?"}, {"en": "what", "def": "asks about a thing", "ko": "무엇", "ex": "What do you think?"}, {"en": "think", "def": "use your mind", "ko": "생각하다", "ex": "What do you think?"}, {"en": "so", "def": "in that way", "ko": "그렇게", "ex": "I think so too!"}, {"en": "too", "def": "also, me as well", "ko": "~도", "ex": "I think so too!"}]}]}, {"topic": "제안하기", "days": [{"title": "Let's Go!", "chunks": [{"en": "Let's go!", "ko": "가요!", "em": "🏃", "sit": "모두 준비가 끝났어요. 이제 출발해요!"}, {"en": "Let's play together!", "ko": "같이 놀아요!", "em": "🎮", "sit": "혼자 있는 친구와 함께 놀고 싶어요."}, {"en": "Let's eat lunch!", "ko": "점심을 먹어요!", "em": "🍱", "sit": "점심시간 종이 울렸어요."}, {"en": "Let's try again!", "ko": "다시 해봐요!", "em": "🔁", "sit": "팀 게임에서 졌지만 한 번 더 도전하고 싶어요."}, {"en": "Let's be friends!", "ko": "친구가 되어요!", "em": "🤝", "sit": "전학 온 친구와 친해지고 싶어요."}], "words": [{"en": "let's", "def": "let us do it", "ko": "~하자", "ex": "Let's go!"}, {"en": "together", "def": "with each other", "ko": "함께", "ex": "Let's play together!"}, {"en": "eat", "def": "put food in your mouth", "ko": "먹다", "ex": "Let's eat lunch!"}, {"en": "lunch", "def": "a meal at noon", "ko": "점심", "ex": "Let's eat lunch!"}, {"en": "again", "def": "one more time", "ko": "다시", "ex": "Let's try again!"}, {"en": "friend", "def": "someone you play with", "ko": "친구", "ex": "Let's be friends!"}, {"en": "play", "def": "have fun", "ko": "놀다", "ex": "Let's play together!"}]}, {"title": "How About?", "chunks": [{"en": "How about this?", "ko": "이것은 어때요?", "em": "🎁", "sit": "친구 선물로 고른 물건을 보여주며 의견을 물어요."}, {"en": "How about pizza for lunch?", "ko": "점심으로 피자는 어때요?", "em": "🍕", "sit": "친구와 점심 메뉴를 정하고 있어요."}, {"en": "How about going to the park?", "ko": "공원에 가는 건 어때요?", "em": "🌳", "sit": "날씨가 좋아서 밖에서 놀고 싶어요."}, {"en": "That sounds great!", "ko": "좋은 생각이에요!", "em": "🌟", "sit": "친구가 주말에 같이 자전거를 타자고 해요. 너무 좋아요!"}, {"en": "Hmm, I'm not sure.", "ko": "음, 잘 모르겠어요.", "em": "🤷", "sit": "친구가 무언가를 하자고 하는데 하고 싶은지 아직 모르겠어요."}], "words": [{"en": "how", "def": "in what way", "ko": "어떻게", "ex": "How about this?"}, {"en": "about", "def": "(how about) what if?", "ko": "~은 어때 (how about)", "ex": "How about this?"}, {"en": "park", "def": "a green place to play", "ko": "공원", "ex": "How about going to the park?"}, {"en": "sound", "def": "seem when you hear it", "ko": "~하게 들리다", "ex": "That sounds great!"}, {"en": "great", "def": "very, very good", "ko": "아주 좋은", "ex": "That sounds great!"}, {"en": "sure", "def": "I know it is true", "ko": "확실한", "ex": "Hmm, I'm not sure."}, {"en": "going", "def": "moving to a place", "ko": "가기", "ex": "How about going to the park?"}]}, {"title": "Great Idea!", "chunks": [{"en": "Great idea!", "ko": "좋은 생각이에요!", "em": "💡", "sit": "친구가 비 오는 날 실내에서 보드게임을 하자고 해요."}, {"en": "Let's do it!", "ko": "그렇게 해요!", "em": "🙌", "sit": "다 같이 교실을 꾸미자는 말에 찬성해요."}, {"en": "Sorry, I can't today.", "ko": "미안해요, 오늘은 안 돼요.", "em": "😔", "sit": "친구가 놀자고 하는데 오늘은 학원에 가야 해요."}, {"en": "Maybe next time!", "ko": "다음에 해요!", "em": "👋", "sit": "오늘은 못 놀지만 다음에는 같이 놀고 싶어요."}, {"en": "That's a good idea!", "ko": "그거 좋은 생각이에요!", "em": "✅", "sit": "친구가 선생님께 감사 카드를 써 드리자고 해요."}], "words": [{"en": "idea", "def": "a thought in your head", "ko": "생각, 아이디어", "ex": "Great idea!"}, {"en": "maybe", "def": "it could be, or not", "ko": "아마", "ex": "Maybe next time!"}, {"en": "next", "def": "the one after this", "ko": "다음의", "ex": "Maybe next time!"}, {"en": "time", "def": "(next time) = later", "ko": "때, 번", "ex": "Maybe next time!"}, {"en": "today", "def": "this day", "ko": "오늘", "ex": "Sorry, I can't today."}, {"en": "that's", "def": "that is", "ko": "그것은 ~이다", "ex": "That's a good idea!"}, {"en": "good", "def": "nice, fine, okay", "ko": "좋은", "ex": "That's a good idea!"}]}]}, {"topic": "교실 표현", "days": [{"title": "I Don't Understand!", "chunks": [{"en": "I don't understand.", "ko": "이해가 안 돼요.", "em": "🤔", "sit": "선생님 설명을 들었는데 무슨 말인지 모르겠어요."}, {"en": "Can you explain again?", "ko": "다시 설명해줄 수 있어요?", "em": "🔁", "sit": "게임 규칙을 한 번 더 듣고 싶어요."}, {"en": "What does this mean?", "ko": "이것은 무슨 뜻이에요?", "em": "❓", "sit": "책에서 처음 보는 단어가 나왔어요."}, {"en": "I have a question!", "ko": "질문이 있어요!", "em": "🙋", "sit": "손을 들고 선생님께 궁금한 걸 물어보고 싶어요."}, {"en": "Can you speak slowly?", "ko": "천천히 말해줄 수 있어요?", "em": "🐢", "sit": "친구가 너무 빨리 말해서 못 알아듣겠어요."}], "words": [{"en": "understand", "def": "know what it means", "ko": "이해하다", "ex": "I don't understand."}, {"en": "explain", "def": "tell how it works", "ko": "설명하다", "ex": "Can you explain again?"}, {"en": "mean", "def": "what a word says", "ko": "뜻하다", "ex": "What does this mean?"}, {"en": "question", "def": "you ask it to learn", "ko": "질문", "ex": "I have a question!"}, {"en": "speak", "def": "talk; say words", "ko": "말하다", "ex": "Can you speak slowly?"}, {"en": "slowly", "def": "not fast", "ko": "천천히", "ex": "Can you speak slowly?"}, {"en": "again", "def": "one more time", "ko": "다시", "ex": "Can you explain again?"}]}, {"title": "What Page?", "chunks": [{"en": "What page is it?", "ko": "몇 페이지예요?", "em": "📖", "sit": "수업에 늦게 와서 몇 쪽을 펴야 할지 몰라요."}, {"en": "It's on page ten.", "ko": "10페이지예요.", "em": "📄", "sit": "친구가 몇 쪽이냐고 물어요. 10쪽이에요."}, {"en": "Please open your book.", "ko": "책을 펼쳐주세요.", "em": "📚", "sit": "선생님이 되어 친구들에게 책을 펴라고 말해요."}, {"en": "Please listen carefully.", "ko": "잘 들어주세요.", "em": "👂", "sit": "친구들에게 아주 중요한 이야기를 하려고 해요."}, {"en": "Please look at the board.", "ko": "칠판을 봐주세요.", "em": "👀", "sit": "칠판에 그린 그림을 다 같이 보면 좋겠어요."}], "words": [{"en": "page", "def": "one sheet in a book", "ko": "쪽, 페이지", "ex": "What page is it?"}, {"en": "open", "def": "make it not closed", "ko": "펴다, 열다", "ex": "Please open your book."}, {"en": "book", "def": "pages with words", "ko": "책", "ex": "Please open your book."}, {"en": "listen", "def": "use your ears", "ko": "듣다", "ex": "Please listen carefully."}, {"en": "carefully", "def": "with care, very well", "ko": "주의 깊게", "ex": "Please listen carefully."}, {"en": "look", "def": "use your eyes", "ko": "보다", "ex": "Please look at the board."}, {"en": "board", "def": "teacher writes on it", "ko": "칠판", "ex": "Please look at the board."}]}, {"title": "I'm Done!", "chunks": [{"en": "I'm done!", "ko": "다 했어요!", "em": "✅", "sit": "문제를 모두 풀었어요."}, {"en": "I'm not done yet.", "ko": "아직 다 못 했어요.", "em": "⏳", "sit": "선생님이 다 했냐고 물으셨는데 아직 하는 중이에요."}, {"en": "Is this right?", "ko": "이거 맞아요?", "em": "🤔", "sit": "내 답이 맞는지 확인하고 싶어요."}, {"en": "It's my turn!", "ko": "제 차례예요!", "em": "🎲", "sit": "보드게임에서 이번엔 내가 주사위를 굴릴 차례예요."}, {"en": "Your turn!", "ko": "당신 차례예요!", "em": "👉", "sit": "내 차례가 끝나서 친구에게 차례를 넘겨요."}], "words": [{"en": "done", "def": "all finished", "ko": "다 끝난", "ex": "I'm done!"}, {"en": "yet", "def": "until now", "ko": "아직", "ex": "I'm not done yet."}, {"en": "right", "def": "correct, not wrong", "ko": "맞는", "ex": "Is this right?"}, {"en": "turn", "def": "your time to go", "ko": "차례", "ex": "It's my turn!"}, {"en": "your", "def": "it belongs to you", "ko": "너의", "ex": "Your turn!"}, {"en": "this", "def": "the thing near me", "ko": "이것", "ex": "Is this right?"}, {"en": "my", "def": "it belongs to me", "ko": "나의", "ex": "It's my turn!"}]}]}, {"topic": "위치·방향", "days": [{"title": "Where Is It?", "chunks": [{"en": "Where is the bathroom?", "ko": "화장실이 어디예요?", "em": "🚻", "sit": "처음 간 식당에서 화장실을 찾고 있어요."}, {"en": "It's over there!", "ko": "저기에 있어요!", "em": "👉", "sit": "친구가 정수기가 어디 있냐고 물어요. 저쪽에 있어요."}, {"en": "It's next to the door.", "ko": "문 옆에 있어요.", "em": "🚪", "sit": "친구가 쓰레기통 위치를 물어요. 문 바로 옆이에요."}, {"en": "It's in front of me.", "ko": "내 앞에 있어요.", "em": "🧍", "sit": "친구가 내 가방이 어디 있냐고 물어요. 바로 내 앞에 있어요."}, {"en": "It's behind the chair.", "ko": "의자 뒤에 있어요.", "em": "🪑", "sit": "숨바꼭질! 고양이가 의자 뒤에 숨었어요."}], "words": [{"en": "where", "def": "asks about a place", "ko": "어디", "ex": "Where is the bathroom?"}, {"en": "over", "def": "(over there) that way", "ko": "저쪽에", "ex": "It's over there!"}, {"en": "there", "def": "that place", "ko": "거기, 저기", "ex": "It's over there!"}, {"en": "next", "def": "(next to) beside", "ko": "옆에 (next to)", "ex": "It's next to the door."}, {"en": "front", "def": "(in front of) ahead", "ko": "앞 (in front of)", "ex": "It's in front of me."}, {"en": "behind", "def": "at the back", "ko": "뒤에", "ex": "It's behind the chair."}, {"en": "chair", "def": "a seat for one person", "ko": "의자", "ex": "It's behind the chair."}]}, {"title": "Go Straight!", "chunks": [{"en": "Go straight!", "ko": "쭉 가세요!", "em": "⬆️", "sit": "길을 묻는 사람에게 앞으로 계속 가라고 알려줘요."}, {"en": "Turn left!", "ko": "왼쪽으로 도세요!", "em": "⬅️", "sit": "모퉁이에서 왼쪽으로 꺾어야 해요."}, {"en": "Turn right!", "ko": "오른쪽으로 도세요!", "em": "➡️", "sit": "모퉁이에서 오른쪽으로 꺾어야 해요."}, {"en": "Stop here!", "ko": "여기서 멈추세요!", "em": "🛑", "sit": "자전거 타는 친구가 목적지에 도착했어요."}, {"en": "You're almost there!", "ko": "거의 다 왔어요!", "em": "🎯", "sit": "길을 찾아오는 친구가 조금만 더 오면 도착해요."}], "words": [{"en": "straight", "def": "not turning", "ko": "똑바로", "ex": "Go straight!"}, {"en": "turn", "def": "change your way", "ko": "돌다", "ex": "Turn left!"}, {"en": "left", "def": "the side of your heart", "ko": "왼쪽", "ex": "Turn left!"}, {"en": "right", "def": "the opposite of left", "ko": "오른쪽", "ex": "Turn right!"}, {"en": "stop", "def": "do not move", "ko": "멈추다", "ex": "Stop here!"}, {"en": "almost", "def": "nearly, not all", "ko": "거의", "ex": "You're almost there!"}, {"en": "here", "def": "this place", "ko": "여기", "ex": "Stop here!"}]}, {"title": "Close or Far?", "chunks": [{"en": "It's very close!", "ko": "아주 가까워요!", "em": "😊", "sit": "친구가 편의점이 머냐고 물어요. 바로 근처예요."}, {"en": "It's far from here.", "ko": "여기서 멀어요.", "em": "😥", "sit": "친구가 바다가 가깝냐고 물어요. 차로 한참 가야 해요."}, {"en": "It's between the desk and the chair.", "ko": "책상과 의자 사이에 있어요.", "em": "✏️", "sit": "떨어진 연필이 책상과 의자 사이에 있어요."}, {"en": "It's on the left side.", "ko": "왼쪽에 있어요.", "em": "⬅️", "sit": "친구가 신발장이 어디냐고 물어요. 왼쪽 편에 있어요."}, {"en": "It's right here!", "ko": "바로 여기에 있어요!", "em": "📍", "sit": "친구가 찾던 공이 바로 내 발밑에 있어요."}], "words": [{"en": "close", "def": "near, not far", "ko": "가까운", "ex": "It's very close!"}, {"en": "far", "def": "a long way away", "ko": "먼", "ex": "It's far from here."}, {"en": "between", "def": "in the middle of two", "ko": "사이에", "ex": "It's between the desk and the chair."}, {"en": "desk", "def": "a table for school", "ko": "책상", "ex": "It's between the desk and the chair."}, {"en": "side", "def": "the left or right part", "ko": "쪽, 편", "ex": "It's on the left side."}, {"en": "very", "def": "a lot, so much", "ko": "아주", "ex": "It's very close!"}, {"en": "from", "def": "where it starts", "ko": "~에서", "ex": "It's far from here."}]}]}, {"topic": "시간 표현", "days": [{"title": "What Time Is It?", "chunks": [{"en": "What time is it?", "ko": "몇 시예요?", "em": "⏰", "sit": "시계가 없어서 친구에게 시간을 물어봐요."}, {"en": "It's three o'clock.", "ko": "3시예요.", "em": "🕒", "sit": "친구가 몇 시냐고 물어요. 시계가 3시 정각이에요."}, {"en": "It's half past two.", "ko": "2시 30분이에요.", "em": "🕑", "sit": "친구가 몇 시냐고 물어요. 시계가 2시 30분을 가리켜요."}, {"en": "It's almost noon.", "ko": "거의 정오예요.", "em": "☀️", "sit": "곧 낮 12시, 점심시간이 다가와요."}, {"en": "It's time to go!", "ko": "갈 시간이에요!", "em": "🏃", "sit": "학원 버스가 왔어요. 이제 출발해야 해요."}], "words": [{"en": "time", "def": "what the clock says", "ko": "시간", "ex": "What time is it?"}, {"en": "o'clock", "def": "at the exact hour", "ko": "~시 정각", "ex": "It's three o'clock."}, {"en": "half", "def": "one of two same parts", "ko": "반, 30분", "ex": "It's half past two."}, {"en": "past", "def": "after (the hour)", "ko": "(시간이) 지나서", "ex": "It's half past two."}, {"en": "almost", "def": "nearly, not all", "ko": "거의", "ex": "It's almost noon."}, {"en": "noon", "def": "12 in the daytime", "ko": "정오, 낮 12시", "ex": "It's almost noon."}, {"en": "three", "def": "the number 3", "ko": "셋, 3", "ex": "It's three o'clock."}]}, {"title": "Good Morning!", "chunks": [{"en": "Good morning!", "ko": "좋은 아침이에요!", "em": "🌅", "sit": "아침에 학교에 와서 선생님께 인사해요."}, {"en": "Good afternoon!", "ko": "좋은 오후예요!", "em": "🌤️", "sit": "오후 2시, 학원에서 선생님을 만났어요."}, {"en": "Good evening!", "ko": "좋은 저녁이에요!", "em": "🌙", "sit": "저녁 7시에 엘리베이터에서 이웃을 만났어요."}, {"en": "Good night!", "ko": "잘 자요!", "em": "🌟", "sit": "잠자기 전에 엄마에게 인사해요."}, {"en": "See you tomorrow!", "ko": "내일 봐요!", "em": "👋", "sit": "수업이 끝나고 친구와 헤어져요. 내일 또 만나요."}], "words": [{"en": "morning", "def": "the start of the day", "ko": "아침", "ex": "Good morning!"}, {"en": "afternoon", "def": "after lunch time", "ko": "오후", "ex": "Good afternoon!"}, {"en": "evening", "def": "when the sun sets", "ko": "저녁", "ex": "Good evening!"}, {"en": "night", "def": "dark time for sleep", "ko": "밤", "ex": "Good night!"}, {"en": "good", "def": "nice, fine, okay", "ko": "좋은", "ex": "Good morning!"}, {"en": "see", "def": "look; meet someone", "ko": "보다, 만나다", "ex": "See you tomorrow!"}, {"en": "tomorrow", "def": "the day after today", "ko": "내일", "ex": "See you tomorrow!"}]}, {"title": "My Day", "chunks": [{"en": "I wake up at seven.", "ko": "7시에 일어나요.", "em": "⏰", "sit": "친구가 몇 시에 일어나냐고 물어요. 나는 7시에 일어나요."}, {"en": "I eat breakfast at eight.", "ko": "8시에 아침을 먹어요.", "em": "🍳", "sit": "친구가 아침을 몇 시에 먹냐고 물어요. 8시예요."}, {"en": "I go to school at nine.", "ko": "9시에 학교에 가요.", "em": "🏫", "sit": "친구가 학교에 몇 시에 가냐고 물어요. 9시예요."}, {"en": "I go to bed at ten.", "ko": "10시에 자요.", "em": "🛏️", "sit": "친구가 몇 시에 자냐고 물어요. 10시예요."}, {"en": "What time do you wake up?", "ko": "몇 시에 일어나요?", "em": "🌄", "sit": "친구는 아침에 몇 시에 일어나는지 궁금해요."}], "words": [{"en": "wake", "def": "stop sleeping", "ko": "깨다", "ex": "I wake up at seven."}, {"en": "up", "def": "to a higher place", "ko": "위로", "ex": "I wake up at seven."}, {"en": "breakfast", "def": "the first meal of day", "ko": "아침 식사", "ex": "I eat breakfast at eight."}, {"en": "school", "def": "where kids learn", "ko": "학교", "ex": "I go to school at nine."}, {"en": "bed", "def": "you sleep on it", "ko": "침대", "ex": "I go to bed at ten."}, {"en": "eat", "def": "put food in your mouth", "ko": "먹다", "ex": "I eat breakfast at eight."}, {"en": "at", "def": "(at 7) when it is 7", "ko": "~에 (시간)", "ex": "I wake up at seven."}]}]}, {"topic": "날짜·요일", "days": [{"title": "What Day Is It?", "chunks": [{"en": "What day is it today?", "ko": "오늘 무슨 요일이에요?", "em": "📅", "sit": "방학이라 오늘이 무슨 요일인지 헷갈려요."}, {"en": "It's Monday!", "ko": "월요일이에요!", "em": "🗓️", "sit": "친구가 오늘 무슨 요일이냐고 물어요. 한 주가 시작되는 날이에요."}, {"en": "It's Wednesday today.", "ko": "오늘은 수요일이에요.", "em": "📆", "sit": "친구가 요일을 물어요. 오늘은 한 주의 한가운데 날이에요."}, {"en": "My favorite day is Friday!", "ko": "제가 가장 좋아하는 날은 금요일이에요!", "em": "🎉", "sit": "친구가 가장 좋아하는 요일을 물어요. 주말 전날이 최고예요!"}, {"en": "I don't like Mondays.", "ko": "월요일을 좋아하지 않아요.", "em": "😴", "sit": "주말이 끝나고 다시 학교 가는 날이 싫어요."}], "words": [{"en": "day", "def": "one of 7 in a week", "ko": "날, 요일", "ex": "What day is it today?"}, {"en": "today", "def": "this day", "ko": "오늘", "ex": "What day is it today?"}, {"en": "Monday", "def": "the day after Sunday", "ko": "월요일", "ex": "It's Monday!"}, {"en": "Wednesday", "def": "the middle of the week", "ko": "수요일", "ex": "It's Wednesday today."}, {"en": "Friday", "def": "the last school day", "ko": "금요일", "ex": "My favorite day is Friday!"}, {"en": "favorite", "def": "the one you like most", "ko": "가장 좋아하는", "ex": "My favorite day is Friday!"}, {"en": "week", "def": "seven days", "ko": "주, 일주일", "ex": "What day is it today?"}]}, {"title": "All the Days!", "chunks": [{"en": "Sunday is a holiday!", "ko": "일요일은 휴일이에요!", "em": "🛋️", "sit": "친구가 일요일에도 학교에 가냐고 물어요. 쉬는 날이에요."}, {"en": "Tuesday is my art class day!", "ko": "화요일은 미술 수업 날이에요!", "em": "🎨", "sit": "그림을 그리는 수업이 있는 날을 친구에게 알려줘요."}, {"en": "Thursday is sports day!", "ko": "목요일은 체육 날이에요!", "em": "⚽", "sit": "운동장에서 축구를 하는 날을 친구에게 알려줘요."}, {"en": "Saturday is so fun!", "ko": "토요일은 너무 재미있어요!", "em": "🎮", "sit": "늦잠 자고 실컷 노는 토요일이 정말 신나요."}, {"en": "Every day is a good day!", "ko": "매일이 좋은 날이에요!", "em": "😊", "sit": "어떤 요일이 좋냐고 물으면 모든 날이 다 좋다고 말하고 싶어요."}], "words": [{"en": "Sunday", "def": "a rest day, no school", "ko": "일요일", "ex": "Sunday is a holiday!"}, {"en": "Tuesday", "def": "the day after Monday", "ko": "화요일", "ex": "Tuesday is my art class day!"}, {"en": "Thursday", "def": "the day before Friday", "ko": "목요일", "ex": "Thursday is sports day!"}, {"en": "Saturday", "def": "the day after Friday", "ko": "토요일", "ex": "Saturday is so fun!"}, {"en": "holiday", "def": "a day with no school", "ko": "휴일", "ex": "Sunday is a holiday!"}, {"en": "every", "def": "all, each one", "ko": "모든, 매", "ex": "Every day is a good day!"}, {"en": "sports", "def": "games like soccer", "ko": "운동, 체육", "ex": "Thursday is sports day!"}]}, {"title": "Today, Tomorrow, Yesterday!", "chunks": [{"en": "Today is my birthday!", "ko": "오늘은 내 생일이에요!", "em": "🎂", "sit": "친구들이 케이크를 들고 왔어요. 오늘이 내 생일이에요!"}, {"en": "Yesterday was so fun!", "ko": "어제는 너무 재미있었어요!", "em": "😄", "sit": "어제 놀이공원에 다녀왔는데 정말 신났어요."}, {"en": "Tomorrow is a holiday!", "ko": "내일은 휴일이에요!", "em": "🏖️", "sit": "내일은 학교에 안 가는 날이에요."}, {"en": "What month is it?", "ko": "몇 월이에요?", "em": "❓", "sit": "달력을 안 봐서 지금이 몇 월인지 모르겠어요."}, {"en": "It's the month of March!", "ko": "3월이에요!", "em": "🌸", "sit": "친구가 몇 월이냐고 물어요. 새 학기가 시작되는 봄이에요."}], "words": [{"en": "yesterday", "def": "the day before today", "ko": "어제", "ex": "Yesterday was so fun!"}, {"en": "birthday", "def": "the day you were born", "ko": "생일", "ex": "Today is my birthday!"}, {"en": "was", "def": "is, but in the past", "ko": "~였다", "ex": "Yesterday was so fun!"}, {"en": "month", "def": "about four weeks", "ko": "달, 월", "ex": "What month is it?"}, {"en": "March", "def": "the third month", "ko": "3월", "ex": "It's the month of March!"}, {"en": "fun", "def": "makes you happy", "ko": "재미있는", "ex": "Yesterday was so fun!"}, {"en": "what", "def": "asks about a thing", "ko": "무엇, 몇", "ex": "What month is it?"}]}]}], "SIM": [["Great idea!", "That's a good idea!", "That sounds great!", "Let's do it!"], ["Yes, you can!", "Of course! Go ahead!", "Sure, no problem!"], ["Sorry, you can't.", "Not right now.", "Sorry, I can't today."], ["Please help me!", "I need your help!", "Can you help me?"], ["Please come here!", "Can you come here?"], ["Please say it slowly!", "Can you speak slowly?"], ["Can you say it again?", "Can you explain again?"], ["It's very close!", "It's right here!"]]};
+const CM_LATER=[['반응하기',"That's cool / Really / Me too"],['가격·숫자','How much / number'],['직업 표현','I want to be / He is a'],['장소 표현',"Let's go to / I'm at"],['Phase 2 전체 복습','']];
+const CM_STEPS={warm:['🔥','몸풀기'],meetW:['👋','단어 만나기'],meetC:['💬','청크 만나기'],quiz:['🎯','고르기'],flip:['🃏','카드 뒤집기'],vowel:['🔤','모음 채우기'],word:['⌨️','단어 쓰기'],speak:['🎤','청크 말하기'],train:['🚂','문장 기차'],chunk:['📝','청크 쓰기'],talk:['🗣️','회화 미션'],end:['🏅','도장']};
+const CM_DAY_STEPS=['meetW','meetC','quiz','flip','vowel','word','speak','train','chunk','talk','end'];
+const CM_REV_STEPS=['quiz','flip','train','talk','end'];
+const CM_PTS={day:50,review:60,perfect:20};
+
+let cmSel=null, cmSteps=[], cmCur=0, cmMax=0, cmWrong=new Set(), cmWarm=[], cmRec={}, cmItems=null;
+const cm$=id=>document.getElementById(id);
+const cmShuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cmEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cmSlug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const cmNorm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/ +/g,' ').trim();
+const cmIsV=ch=>/[aeiou]/i.test(ch);
+const cmDayKey=(w,d)=>d===3?`p2w${w+1}r`:`p2w${w+1}d${d+1}`;
+const CM_LOOK={};
+CM.W.forEach(wk=>wk.days.forEach(dy=>{dy.chunks.forEach(c=>CM_LOOK[c.en]={en:c.en,ko:c.ko});dy.words.forEach(x=>{if(!CM_LOOK[x.en])CM_LOOK[x.en]={en:x.en,ko:x.ko}})}));
+
+/* ── 소리: 미리 만든 미국 영어 녹음 파일, 없으면 기존 음성 ── */
+const cmAudio={};let cmPlaying=null;
+function cmSay(t,slow){
+  if(!settings.soundEnabled||!t)return;
+  try{speechSynthesis.cancel()}catch(e){}
+  try{if(cmPlaying){cmPlaying.pause();cmPlaying.currentTime=0}}catch(e){}
+  const src=`audio/cm/${cmSlug(t)}${slow?'--slow':''}.mp3`;
+  let a=cmAudio[src];
+  if(!a){a=new Audio(src);a.preload='auto';cmAudio[src]=a;a.addEventListener('error',()=>{a.dataset.bad='1'})}
+  if(a.dataset.bad){speak(t);return}
+  cmPlaying=a;a.play().catch(()=>{});
+}
+
+/* ── 키보드·손가락: 기존 타자연습 화면의 것을 잠깐 빌려 쓴다 ── */
+/* 키보드 상자는 처음 위치를 기억해 두고, 화면을 다시 그려도 잃어버리지 않게 직접 붙잡아 둔다 */
+const cmKbEl=document.querySelector('.keyboard-section');
+const cmKbHome=cmKbEl?{parent:cmKbEl.parentNode,next:cmKbEl.nextSibling}:null;
+function cmBorrowKb(slot){
+  const sec=cmKbEl;if(!sec)return;
+  if(sec.parentNode!==slot)slot.appendChild(sec);
+  renderKeyboard('en');
+}
+function cmReturnKb(){
+  const sec=cmKbEl;
+  if(sec&&cmKbHome&&sec.parentNode!==cmKbHome.parent)cmKbHome.parent.insertBefore(sec,cmKbHome.next);
+  try{highlightKey(null)}catch(e){}
+}
+
+/* ── 기록: 서버(/typingApp/cm)에 Day마다 쌓고, 이 기기에도 보관 ── */
+function cmLocal(){return lsGet('cmRec_'+currentStudent,{})||{}}
+async function cmLoadRec(){
+  cmRec=cmLocal();
+  if(!currentStudent)return;
+  const r=await fbGet(`/typingApp/cm/${studentKey(currentStudent)}.json`);
+  if(r.ok&&r.data&&typeof r.data==='object'){
+    Object.keys(r.data).forEach(k=>{cmRec[k]=Object.assign({},cmRec[k]||{},r.data[k])});
+    lsSet('cmRec_'+currentStudent,cmRec);
+  }
+  // 못 올린 기록 다시 올리기
+  const pend=lsGet('cmPending',[])||[],rest=[];
+  for(const p of pend){const ok=await fbPut(`/typingApp/cm/${studentKey(p.name)}/${p.key}/${p.id}.json`,p.rec);if(!ok)rest.push(p)}
+  lsSet('cmPending',rest);
+}
+async function cmSaveRec(key,rec){
+  const id=newEventId();
+  cmRec[key]=cmRec[key]||{};cmRec[key][id]=rec;lsSet('cmRec_'+currentStudent,cmRec);
+  const ok=await fbPut(`/typingApp/cm/${studentKey(currentStudent)}/${key}/${id}.json`,rec);
+  if(!ok){const p=lsGet('cmPending',[])||[];p.push({name:currentStudent,key,id,rec});lsSet('cmPending',p)}
+}
+const cmTimes=key=>Object.keys(cmRec[key]||{}).length;
+function cmLastWrong(exceptKey){
+  let best=null;
+  Object.keys(cmRec).forEach(k=>{if(k===exceptKey)return;Object.values(cmRec[k]||{}).forEach(r=>{if(r&&(!best||r.ts>best.ts))best=r})});
+  return best&&Array.isArray(best.wrong)?best.wrong.filter(t=>CM_LOOK[t]).slice(0,3):[];
+}
+
+/* ── 들어가기 ── */
+let cmAfterPick=false;
+function cmOpen(){
+  enterFullscreenIfNeeded();
+  if(!currentStudent){cmAfterPick=true;showStudentPicker();return}
+  showPage('cmPage');cmHome();
+}
+async function cmHome(){
+  cmReturnKb();cmSel=null;
+  cm$('cmMain').innerHTML=`<div class="cm-card"><p class="cm-note">기록을 불러오는 중…</p></div>`;
+  await cmLoadRec();
+  let nextKey=null;
+  CM.W.forEach((wk,w)=>[0,1,2,3].forEach(d=>{const k=cmDayKey(w,d);if(!nextKey&&!cmTimes(k))nextKey=k}));
+  const weeks=CM.W.map((wk,w)=>`<div class="cm-week"><h3>Week ${w+1}</h3><div class="tp">${cmEsc(wk.topic)}</div><div class="cm-days">${
+    [0,1,2,3].map(d=>{const k=cmDayKey(w,d),n=cmTimes(k),title=d===3?'주간 복습':cmEsc(wk.days[d].title);
+      return`<button class="cm-day${n?' done':''}${k===nextKey?' next':''}" type="button" data-w="${w}" data-d="${d}">${d===3?'🏆 복습':'Day '+(d+1)}<small>${n?'✓ '+n+'번 했어요':(k===nextKey?'▶ 오늘 할 차례':title)}</small></button>`}).join('')
+  }</div></div>`).join('')+CM_LATER.map((x,i)=>`<div class="cm-week lock"><h3>Week ${i+9}</h3><div class="tp">${cmEsc(x[0])}</div><p class="cm-note" style="text-align:left">🔒 준비 중이에요</p></div>`).join('');
+  cm$('cmMain').innerHTML=`<div class="cm-card"><h2 class="cm-h">📘 교육부 지정 800단어</h2>
+    <p class="cm-sub">청크 마스터 — 하루에 Day 하나! 단어와 회화 표현을 함께 공부해요.</p>
+    <div class="cm-tabs"><button class="cm-tab" type="button" disabled>Phase 1 · 준비 중</button><button class="cm-tab on" type="button">Phase 2</button></div></div>
+    <div class="cm-card"><div class="cm-weeks">${weeks}</div>
+    <p class="cm-note" style="margin-top:12px">Day를 끝내면 ⭐ ${CM_PTS.day}점(복습 ${CM_PTS.review}점)을 받아요. 하나도 안 틀리면 ${CM_PTS.perfect}점 더!</p></div>`;
+  cm$('cmMain').querySelectorAll('.cm-day').forEach(b=>b.onclick=()=>cmStart(+b.dataset.w,+b.dataset.d));
+}
+
+/* ── Day 시작 ── */
+function cmStart(w,d){
+  const wk=CM.W[w],key=cmDayKey(w,d);
+  cmSel={w,d,key};cmWrong=new Set();
+  if(d===3){
+    const words=wk.days.flatMap(x=>x.words),chunks=wk.days.flatMap(x=>x.chunks);
+    cmItems={words:cmShuffle(words).slice(0,10),flip:cmShuffle(words).slice(0,6),train:cmShuffle(chunks).slice(0,5),talk:cmShuffle(chunks).slice(0,8),all:chunks,title:'주간 복습'};
+    cmSteps=[...CM_REV_STEPS];
+  }else{
+    const dy=wk.days[d];
+    cmItems={words:dy.words,flip:cmShuffle(dy.words).slice(0,5),train:dy.chunks,talk:cmShuffle(dy.chunks),all:dy.chunks,title:dy.title,dy};
+    cmSteps=[...CM_DAY_STEPS];
+  }
+  cmWarm=cmLastWrong(key);
+  if(cmWarm.length)cmSteps.unshift('warm');
+  const saved=lsGet(`cmResume_${currentStudent}_${key}`,0)||0;
+  cmMax=Math.min(saved,cmSteps.length-1);
+  cm$('cmMain').innerHTML=`<div class="cm-card"><div class="cm-top"><button class="cm-btn cm-soft" type="button" id="cmBack">◀ 목록</button>
+    <span class="t">Week ${w+1} · ${d===3?'주간 복습':'Day '+(d+1)} — ${cmEsc(cmItems.title)}</span></div>
+    <nav class="cm-chips" id="cmChips" aria-label="오늘의 단계"></nav><main id="cmStage" aria-live="polite"></main></div>`;
+  cm$('cmBack').onclick=cmHome;
+  if(cmMax>0){
+    cm$('cmStage').innerHTML=`<div class="cm-center"><div class="cm-em">📒</div><h2>지난번에 하던 곳이 있어요</h2>
+      <div class="cm-row cm-c"><button class="cm-btn cm-main" id="cmCont" type="button">이어서 하기 ▶</button><button class="cm-btn cm-soft" id="cmNew" type="button">처음부터</button></div></div>`;
+    cm$('cmCont').onclick=()=>cmGo(cmMax);cm$('cmNew').onclick=()=>{cmMax=0;cmGo(0)};cmChips(-1);
+  }else cmGo(0);
+}
+function cmChips(cur){
+  cm$('cmChips').innerHTML=cmSteps.map((s,i)=>`<button class="cm-chip${i===cur?' on':i<cmMax||i<cur?' done':''}" type="button" data-i="${i}" ${i>cmMax?'disabled':''}>${CM_STEPS[s][0]} ${CM_STEPS[s][1]}</button>`).join('');
+  cm$('cmChips').querySelectorAll('.cm-chip').forEach(b=>b.onclick=()=>cmGo(+b.dataset.i));
+}
+function cmGo(i){
+  cmCur=i;cmMax=Math.max(cmMax,i);
+  if(cmSteps[i]!=='end')lsSet(`cmResume_${currentStudent}_${cmSel.key}`,i);
+  cmChips(i);cmReturnKb();
+  try{if(cmPlaying)cmPlaying.pause()}catch(e){}
+  CM_R[cmSteps[i]]();
+  const top=cm$('cmMain');if(top)top.scrollIntoView({block:'start'});
+}
+function cmNext(){cmGo(Math.min(cmCur+1,cmSteps.length-1))}
+function cmCheer(msg){cm$('cmStage').innerHTML=`<div class="cm-center"><div class="cm-em">🎉</div><h2>${msg}</h2><button class="cm-btn cm-main" id="cmNx" type="button">다음 단계로 ▶</button></div>`;cm$('cmNx').onclick=cmNext;cm$('cmNx').focus()}
+function cmNav(i,n){return`<div class="cm-nav"><button class="cm-btn cm-soft" id="cmPv" type="button" ${i===0?'disabled':''}>◀ 이전</button><button class="cm-btn cm-main" id="cmNx" type="button">${i===n-1?'다 봤어요 ▶':'다음 ▶'}</button></div>`}
+const cmHl=(s,w)=>{const re=new RegExp('\\b('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','i');return cmEsc(s).replace(re,'<b>$1</b>')};
+
+const CM_R={};
+CM_R.warm=()=>cmTyping(cmWarm.map(t=>CM_LOOK[t]),'word','몸풀기','지난번에 틀렸던 것부터 다시 쳐 봐요.','몸풀기 끝! 이제 오늘 공부 시작!');
+CM_R.meetW=()=>{const L=cmItems.words;let i=0;const show=()=>{const w=L[i];
+  cm$('cmStage').innerHTML=`<span class="cm-tag">단어 ${i+1} / ${L.length}</span><p class="cm-how">소리를 듣고 두 번 따라 읽어요.</p>
+  <div class="cm-hero"><div class="cm-big">${cmEsc(w.en)}</div><div class="cm-ko">${cmEsc(w.ko)}</div><div class="cm-def">${cmEsc(w.def)}</div></div>
+  <div class="cm-line">${cmHl(w.ex,w.en)}</div>
+  <div class="cm-row cm-c"><button class="cm-btn cm-say" id="cmS1" type="button">🔊 단어</button><button class="cm-btn cm-say" id="cmS2" type="button">🔊 문장으로 듣기</button></div>${cmNav(i,L.length)}`;
+  cm$('cmS1').onclick=()=>cmSay(w.en);cm$('cmS2').onclick=()=>cmSay(w.ex);
+  cm$('cmPv').onclick=()=>{i--;show()};cm$('cmNx').onclick=()=>{if(i<L.length-1){i++;show()}else cmNext()};cmSay(w.en)};show()};
+CM_R.meetC=()=>{const L=cmItems.all;let i=0;const show=()=>{const c=L[i];
+  cm$('cmStage').innerHTML=`<span class="cm-tag">청크 ${i+1} / ${L.length}</span><p class="cm-how">언제 쓰는 말인지 보고, 듣고 따라 말해요.</p>
+  <div class="cm-hero"><div class="cm-em">${c.em}</div><div class="cm-mid">${cmEsc(c.en)}</div><div class="cm-ko">${cmEsc(c.ko)}</div></div>
+  <div class="cm-sit">💡 이럴 때 써요: ${cmEsc(c.sit)}</div>
+  <div class="cm-row cm-c"><button class="cm-btn cm-say" id="cmS1" type="button">🔊 듣기</button><button class="cm-btn cm-say" id="cmS2" type="button">🐢 천천히</button></div>${cmNav(i,L.length)}`;
+  cm$('cmS1').onclick=()=>cmSay(c.en);cm$('cmS2').onclick=()=>cmSay(c.en,true);
+  cm$('cmPv').onclick=()=>{i--;show()};cm$('cmNx').onclick=()=>{if(i<L.length-1){i++;show()}else cmNext()};cmSay(c.en)};show()};
+CM_R.quiz=()=>{const pool=cmSel.d===3?CM.W[cmSel.w].days.flatMap(x=>x.words):cmItems.words;
+  const qs=cmShuffle(cmItems.words).map((w,k)=>({w,t:k%2?'ko':'listen'}));let i=0;
+  const show=()=>{const {w,t}=qs[i];const others=cmShuffle(pool.filter(x=>x.en.toLowerCase()!==w.en.toLowerCase()&&x.ko!==w.ko));
+    const opts=cmShuffle([w,...others.filter((x,j,a)=>a.findIndex(y=>y.en===x.en)===j).slice(0,2)]);
+    cm$('cmStage').innerHTML=`<span class="cm-tag">문제 ${i+1} / ${qs.length}</span><p class="cm-how">${t==='listen'?'소리를 듣고 맞는 단어를 골라요.':'뜻을 보고 맞는 영어 단어를 골라요.'}</p>
+    ${t==='listen'?'<button class="cm-listen" id="cmLs" type="button" aria-label="다시 듣기">🔊</button>':`<div class="cm-hero"><div class="cm-ko" style="font-size:2.1rem">${cmEsc(w.ko)}</div></div>`}
+    <div class="cm-opts">${opts.map((o,j)=>`<button class="cm-opt" type="button" data-j="${j}">${cmEsc(o.en)}</button>`).join('')}</div><p class="cm-hint" id="cmHn"></p>`;
+    if(t==='listen'){cm$('cmLs').onclick=()=>cmSay(w.en);cmSay(w.en)}
+    cm$('cmStage').querySelectorAll('.cm-opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.j];
+      if(o===w){b.classList.add('ok');cm$('cmStage').querySelectorAll('.cm-opt').forEach(x=>x.disabled=true);cmSay(w.en);
+        setTimeout(()=>{i++;i<qs.length?show():cmCheer('고르기 성공!')},850)}
+      else{b.classList.add('bad');b.disabled=true;cmWrong.add(w.en);cm$('cmHn').textContent=`힌트: 첫 글자는 "${w.en[0]}" 예요`}})};show()};
+CM_R.flip=()=>{const pick=cmItems.flip;const cards=cmShuffle(pick.flatMap((w,k)=>[{k,w,f:'en'},{k,w,f:'ko'}]));let open=[],got=0,busy=false;
+  cm$('cmStage').innerHTML=`<span class="cm-tag">미니게임 · 카드 뒤집기</span><p class="cm-how">영어 단어와 뜻이 같은 카드 두 장을 찾아요.</p>
+  <div class="cm-flip">${cards.map((c,j)=>`<button class="cm-fc" type="button" data-j="${j}">?</button>`).join('')}</div>`;
+  const els=[...cm$('cmStage').querySelectorAll('.cm-fc')];
+  els.forEach(b=>b.onclick=()=>{const j=+b.dataset.j,c=cards[j];
+    if(busy||b.classList.contains('got')||open.includes(j))return;
+    b.textContent=c.f==='en'?c.w.en:c.w.ko;b.classList.add('open');if(c.f==='ko')b.classList.add('ko');else cmSay(c.w.en);
+    open.push(j);if(open.length<2)return;
+    const [a,d]=open;
+    if(cards[a].k===cards[d].k){[a,d].forEach(x=>els[x].classList.add('got'));open=[];got++;if(got===pick.length)setTimeout(()=>cmCheer('카드를 모두 찾았어요!'),600)}
+    else{busy=true;setTimeout(()=>{[a,d].forEach(x=>{els[x].textContent='?';els[x].classList.remove('open','ko')});open=[];busy=false},900)}})};
+
+function cmTyping(items,mode,title,howto,endMsg){let i=0;
+  const show=()=>{const it=items[i],exp=cmNorm(it.en);let pos=0,lock=false;
+    cm$('cmStage').innerHTML=`<span class="cm-tag">${title} ${i+1} / ${items.length}</span><p class="cm-how">${howto}</p>
+    <div class="cm-row cm-c"><span class="cm-ko">${cmEsc(it.ko)}</span><button class="cm-btn cm-say" id="cmS1" type="button">🔊</button></div>
+    <div class="cm-disp" id="cmDp"></div>
+    <input id="cmTi" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" aria-label="입력" placeholder="여기에 쳐요">
+    <p class="cm-fh" id="cmFh"></p><div id="cmKbSlot"></div>`;
+    cmBorrowKb(cm$('cmKbSlot'));
+    const ti=cm$('cmTi');cm$('cmS1').onclick=()=>cmSay(it.en);
+    const paint=()=>{let h='',k=0;
+      for(const ch of it.en){
+        if(/[a-z ]/i.test(ch)){
+          const st=k<pos?'g':k===pos?'cur':'';
+          if(mode==='vowel'&&cmIsV(ch))h+=`<span class="cm-bl${k<pos?' fill':k===pos?' cur':''}">${k<pos?cmEsc(ch):'_'}</span>`;
+          else h+=`<span class="${st||(mode==='vowel'?'fix':'')}">${ch===' '?'&nbsp;':cmEsc(ch)}</span>`;
+          k++;
+        }else h+=`<span class="${pos>=k&&k>0?'g':'p'}">${cmEsc(ch)}</span>`;
+      }
+      cm$('cmDp').innerHTML=h;
+      if(pos<exp.length){const ch=exp[pos];try{highlightKey(ch)}catch(e){}
+        cm$('cmFh').textContent=`다음 글자: ${ch===' '?'띄어쓰기 (엄지)':ch} — 반짝이는 손가락으로 눌러요`}
+      else{try{highlightKey(null)}catch(e){}cm$('cmFh').textContent='✅ 잘했어요!'}};
+    ti.addEventListener('input',()=>{if(lock)return;const vv=ti.value.toLowerCase().replace(/[^a-z ]/g,'').replace(/ +/g,' ').replace(/^ /,'');
+      if(exp.startsWith(vv)){pos=vv.length}else{cmWrong.add(it.en);ti.value=exp.slice(0,pos);ti.classList.remove('cm-shake');void ti.offsetWidth;ti.classList.add('cm-shake')}
+      paint();
+      if(pos===exp.length){lock=true;cmSay(it.en);setTimeout(()=>{i++;i<items.length?show():cmCheer(endMsg)},1000)}});
+    paint();ti.focus();cmSay(it.en)};show()}
+CM_R.vowel=()=>cmTyping(cmItems.words,'vowel','모음 채우기','단어 전체를 처음부터 쳐요. 빈칸에는 어떤 모음(a e i o u)이 들어갈지 생각해서 쳐요.','모음 채우기 끝!');
+CM_R.word=()=>cmTyping(cmItems.words,'word','단어 쓰기','보이는 단어를 처음부터 끝까지 쳐요.','단어 쓰기 끝!');
+CM_R.chunk=()=>cmTyping(cmItems.all,'word','청크 쓰기','청크 문장을 쳐요. 대문자, 쉼표, 물음표는 안 쳐도 돼요.','청크 쓰기 끝!');
+CM_R.speak=()=>{const L=cmItems.all;let i=0;const show=()=>{const c=L[i];
+  cm$('cmStage').innerHTML=`<span class="cm-tag">말하기 ${i+1} / ${L.length}</span><p class="cm-how">듣고, 큰 소리로 세 번 따라 말해요.</p>
+  <div class="cm-hero"><div class="cm-em">${c.em}</div><div class="cm-mid">${cmEsc(c.en)}</div><div class="cm-ko">${cmEsc(c.ko)}</div></div>
+  <div class="cm-row cm-c"><button class="cm-btn cm-say" id="cmS1" type="button">🔊 듣기</button><button class="cm-btn cm-say" id="cmS2" type="button">🐢 천천히</button></div>
+  <div class="cm-row cm-c"><button class="cm-btn cm-main" id="cmOk" type="button">🎤 세 번 따라 말했어요</button></div>`;
+  cm$('cmS1').onclick=()=>cmSay(c.en);cm$('cmS2').onclick=()=>cmSay(c.en,true);
+  cm$('cmOk').onclick=()=>{i++;i<L.length?show():cmCheer('말하기 끝! 목소리 멋져요')};cmSay(c.en)};show()};
+CM_R.train=()=>{const L=cmItems.train;let i=0;const show=()=>{const c=L[i],tok=c.en.split(' ');let n=0;const tiles=cmShuffle(tok.map((t,k)=>({t,k})));
+  cm$('cmStage').innerHTML=`<span class="cm-tag">미니게임 · 문장 기차 ${i+1} / ${L.length}</span><p class="cm-how">뜻을 보고 단어 칸을 순서대로 눌러 기차를 만들어요.</p>
+  <div class="cm-hero"><div class="cm-ko">${cmEsc(c.ko)}</div></div><div class="cm-train" id="cmTr"></div>
+  <div class="cm-tiles">${tiles.map((x,j)=>`<button class="cm-tile" type="button" data-j="${j}">${cmEsc(x.t)}</button>`).join('')}</div>`;
+  const paint=()=>{cm$('cmTr').innerHTML='<span class="cm-engine">🚂</span>'+tok.map((t,k)=>`<span class="cm-car${k<n?' on':''}">${k<n?cmEsc(t):'&nbsp;'}</span>`).join('')};paint();
+  cm$('cmStage').querySelectorAll('.cm-tile').forEach(b=>b.onclick=()=>{const x=tiles[+b.dataset.j];
+    if(x.t===tok[n]){b.classList.add('used');n++;paint();if(n===tok.length){cmSay(c.en);setTimeout(()=>{i++;i<L.length?show():cmCheer('기차가 모두 출발했어요!')},1100)}}
+    else{cmWrong.add(c.en);b.classList.remove('cm-shake');void b.offsetWidth;b.classList.add('cm-shake')}})};show()};
+function cmSimilar(a,b){return CM.SIM.some(g=>g.includes(a)&&g.includes(b))}
+CM_R.talk=()=>{const L=cmItems.talk;const wk=CM.W[cmSel.w];let i=0;
+  const show=()=>{const c=L[i];
+    let pool=cmShuffle(cmItems.all.filter(x=>x!==c&&!cmSimilar(x.en,c.en)));
+    if(pool.length<2)pool=pool.concat(cmShuffle(wk.days.flatMap(x=>x.chunks).filter(x=>x!==c&&!cmSimilar(x.en,c.en)&&!pool.includes(x))));
+    const opts=cmShuffle([c,...pool.slice(0,2)]);
+    cm$('cmStage').innerHTML=`<span class="cm-tag">회화 미션 ${i+1} / ${L.length}</span><p class="cm-how">이럴 때 뭐라고 말할까요?</p>
+    <div class="cm-hero"><div class="cm-em">${c.em}</div></div><div class="cm-sit">${cmEsc(c.sit)}</div>
+    <div class="cm-opts one">${opts.map((o,j)=>`<button class="cm-opt" type="button" data-j="${j}">${cmEsc(o.en)}</button>`).join('')}</div><p class="cm-hint" id="cmHn"></p>`;
+    cm$('cmStage').querySelectorAll('.cm-opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.j];
+      if(o===c){b.classList.add('ok');cm$('cmStage').querySelectorAll('.cm-opt').forEach(x=>x.disabled=true);cmSay(c.en);
+        cm$('cmHn').innerHTML=`정답! 이제 소리 내서 말해 봐요 🎤 <button class="cm-btn cm-main" id="cmNx" type="button" style="margin-left:8px">다음 ▶</button>`;
+        cm$('cmNx').onclick=()=>{i++;i<L.length?show():cmCheer('회화 미션 성공!')}}
+      else{b.classList.add('bad');b.disabled=true;cmWrong.add(c.en);cm$('cmHn').textContent='다시 골라 봐요! 상황을 한 번 더 읽어 봐요.'}})};show()};
+CM_R.end=()=>{
+  const m=[...cmWrong],{w,d,key}=cmSel,review=d===3;
+  const pts=(review?CM_PTS.review:CM_PTS.day)+(m.length?0:CM_PTS.perfect);
+  lsSet(`cmResume_${currentStudent}_${key}`,0);
+  cmSaveRec(key,{ts:Date.now(),wrong:m});
+  try{pushEvent(currentStudent,{ts:Date.now(),pts,set:`청크마스터 W${w+1}`,stage:d+1,combo:0}).then(()=>{refreshProgress(currentStudent).then(updateStudentBar)})}catch(e){}
+  const hasNext=!(w===CM.W.length-1&&d===3);
+  cm$('cmStage').innerHTML=`<div class="cm-center"><div class="cm-stamp">참 잘했어요<br>${review?'복습':'Day '+(d+1)}</div>
+    <h2>Week ${w+1} · ${review?'주간 복습':'Day '+(d+1)} 완료!</h2><div class="cm-pts">⭐ +${pts}점</div>
+    ${m.length?`<div class="cm-miss">다시 볼 것: ${m.map(cmEsc).join(', ')}</div><p class="cm-note">이건 다음 공부를 시작할 때 몸풀기로 먼저 나와요.</p>`:'<p class="cm-how">하나도 안 틀렸어요! 보너스 점수까지 받았어요 🏆</p>'}
+    <div class="cm-row cm-c"><button class="cm-btn cm-soft" id="cmLs2" type="button">📘 목록으로</button>${hasNext?'<button class="cm-btn cm-main" id="cmNd" type="button">다음으로 ▶</button>':''}</div></div>`;
+  cm$('cmLs2').onclick=cmHome;
+  if(hasNext)cm$('cmNd').onclick=()=>d<3?cmStart(w,d+1):cmStart(w+1,0);
+};
 </script>
 </body>
 </html>
