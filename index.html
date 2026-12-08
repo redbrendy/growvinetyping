@@ -761,7 +761,10 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
     <div id="lbModeHint" style="font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:10px;"></div>
     <div id="leaderboardList" style="display:flex;flex-direction:column;gap:7px;"></div>
     <p style="font-size:.78rem;color:var(--muted);font-weight:700;margin:12px 0 0;">🔥 연속 출석 보너스: 이틀 연속 공부하면 그날 첫 공부에 +10점, 사흘이면 +20점… 6일째부터는 매일 +50점!</p>
-    <button class="btn btn-sm" id="lbResetBtn" style="margin-top:10px;background:var(--bg2);color:#B91C1C;" onclick="askClassReset()">🔒 이 반 이번 주 점수 초기화 (선생님)</button>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+      <button class="btn btn-sm" id="lbResetBtn" style="background:var(--bg2);color:#B91C1C;" onclick="askClassReset(null,'week')">🔒 이 반 이번 주 점수 초기화</button>
+      <button class="btn btn-sm" id="lbStreakBtn" style="background:var(--bg2);color:#C2410C;" onclick="askClassReset(null,'streak')">🔒 이 반 연속 출석 초기화</button>
+    </div>
     <button class="btn btn-ghost btn-sm" style="margin-top:14px;background:var(--bg2);color:var(--text);" onclick="goHome()">🏠 홈으로</button>
   </div>
 </div>
@@ -1009,7 +1012,7 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
       <button class="btn btn-primary btn-sm" onclick="addClass()">＋ 반 추가</button>
     </div>
     <div id="adminClassList" style="display:flex;flex-direction:column;gap:6px;"></div>
-    <p style="font-size:.78rem;color:var(--muted);font-weight:700;margin:8px 0 0;">학생의 반은 아래 학생 관리에서 고를 수 있어요. 초기화는 비밀번호를 3번 입력해야 돼요.</p>
+    <p style="font-size:.78rem;color:var(--muted);font-weight:700;margin:8px 0 0;">학생의 반은 아래 학생 관리에서 고를 수 있어요. 이번 주 점수와 연속 출석은 따로 초기화하고, 둘 다 비밀번호를 3번 입력해야 돼요.</p>
   </div>
 
   <div class="card">
@@ -1413,14 +1416,17 @@ function computeProgress(name, base, events){
     const d=Math.floor((ts+KST)/DAY);
     if(!firstOfDay[d]||ts<firstOfDay[d]) firstOfDay[d]=ts;
   });
-  let streak=0,prev=null,streakBonus=0;
+  const sReset=Number((classes[classIdOf(name)]||{}).streakResetTs)||0; // 선생님이 연속 일수를 초기화한 시각
+  let streak=0,prev=null,prevTs=0,streakBonus=0;
   Object.keys(firstOfDay).map(Number).sort((a,b)=>a-b).forEach(d=>{
-    streak=(prev!==null&&d===prev+1)?streak+1:1; prev=d;
-    const bonus=Math.min(streak-1,STREAK_MAX/STREAK_STEP)*STREAK_STEP, ts=firstOfDay[d];
+    const ts=firstOfDay[d];
+    const cut=sReset&&prevTs<sReset&&ts>=sReset;           // 초기화 선을 넘으면 1일부터 다시
+    streak=(prev!==null&&d===prev+1&&!cut)?streak+1:1; prev=d; prevTs=ts;
+    const bonus=Math.min(streak-1,STREAK_MAX/STREAK_STEP)*STREAK_STEP;
     if(bonus>0&&ts>baseTs){lifetime+=bonus;if(ts>=boundary)weekly+=bonus;streakBonus+=bonus;}
   });
   const today=Math.floor((Date.now()+KST)/DAY);
-  const streakNow=(prev===today||prev===today-1)?streak:0;
+  const streakNow=((prev===today||prev===today-1)&&!(sReset&&prevTs<sReset))?streak:0;
   const sets={};
   let completedAll4=false;
   Object.keys(counts).forEach(sn=>{
@@ -1687,9 +1693,10 @@ function renderAdminClasses(){
   if(!ids.length){box.innerHTML='<p style="color:var(--muted);font-weight:700;padding:7px;">아직 반이 없어요. 반을 추가해 주세요.</p>';return;}
   box.innerHTML=ids.map(id=>{const n=students.filter(s=>classIdOf(s)===id).length,c=classes[id]||{};
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:8px 13px;">
-      <span style="font-weight:800;">🏫 ${escHtml(className(id))} <small style="color:var(--muted)">· ${n}명${c.resetTs?` · 마지막 초기화 ${fmtKst(c.resetTs)}`:''}</small></span>
+      <span style="font-weight:800;">🏫 ${escHtml(className(id))} <small style="color:var(--muted)">· ${n}명${c.resetTs?` · 점수 초기화 ${fmtKst(c.resetTs)}`:''}${c.streakResetTs?` · 연속 초기화 ${fmtKst(c.streakResetTs)}`:''}</small></span>
       <span style="display:flex;gap:6px;">${id===NO_CLASS?'':`<button class="btn btn-sm" style="background:var(--lv2);color:#5B3BA0;" onclick="renameClass('${id}')">✏️</button>`}
-      <button class="btn btn-sm" style="background:#FEE2E2;color:#B91C1C;" onclick="askClassReset('${id}')">🔄 이번 주 초기화</button>
+      <button class="btn btn-sm" style="background:#FEE2E2;color:#B91C1C;" onclick="askClassReset('${id}','week')">🔄 이번 주 초기화</button>
+      <button class="btn btn-sm" style="background:#FFEDD5;color:#C2410C;" onclick="askClassReset('${id}','streak')">🔥 연속 초기화</button>
       ${id===NO_CLASS?'':`<button class="btn btn-sm" style="background:var(--bg);color:var(--muted);" onclick="deleteClass('${id}')">🗑</button>`}</span></div>`}).join('');
 }
 function classSelectHtml(name){
@@ -1913,10 +1920,10 @@ function renderLbHint(){
   el.textContent=c&&c.resetTs?`${fmtKst(c.resetTs)}에 선생님이 초기화한 뒤로 모은 점수예요.`:'선생님이 초기화하기 전까지 이번 주 점수가 쌓여요.';
 }
 /* ── 반 초기화: 비밀번호를 3번 맞게 입력해야 초기화된다 ── */
-let resetTarget=null,resetCount=0;
-function askClassReset(id){
-  resetTarget=id||lbClass;if(!resetTarget)return;resetCount=0;
-  document.getElementById('resetTitle').textContent=`「${className(resetTarget)}」 이번 주 점수 초기화`;
+let resetTarget=null,resetCount=0,resetKind='week';
+function askClassReset(id,kind){
+  resetTarget=id||lbClass;if(!resetTarget)return;resetCount=0;resetKind=kind||'week';
+  document.getElementById('resetTitle').textContent=`「${className(resetTarget)}」 ${resetKind==='streak'?'연속 출석 일수':'이번 주 점수'} 초기화`;
   resetPwShow();document.getElementById('resetModal').classList.add('show');
 }
 function resetPwShow(){
@@ -1931,13 +1938,13 @@ async function resetPwNext(){
   }
   resetCount++;
   if(resetCount<3){resetPwShow();return;}
-  const id=resetTarget,ts=Date.now();closeResetModal();
+  const id=resetTarget,ts=Date.now(),field=resetKind==='streak'?'streakResetTs':'resetTs',label=resetKind==='streak'?'연속 출석 일수':'이번 주 점수';closeResetModal();
   if(id===NO_CLASS&&!classes[NO_CLASS]) classes[NO_CLASS]={name:'반 미지정'};
-  const ok=await fbPut(`/typingApp/classes/${id}/resetTs.json`,ts);
+  const ok=await fbPut(`/typingApp/classes/${id}/${field}.json`,ts);
   if(id===NO_CLASS) await fbPut(`/typingApp/classes/${id}/name.json`,'반 미지정');
   if(!ok){showToast('⚠️ 저장하지 못했어요. 인터넷을 확인하고 다시 해 주세요.');return;}
-  classes[id]=Object.assign({},classes[id],{resetTs:ts});lsSet('typingClasses',classes);
-  progressCache={};showToast(`✅ 「${className(id)}」 이번 주 점수를 초기화했어요`);
+  classes[id]=Object.assign({},classes[id],{[field]:ts});lsSet('typingClasses',classes);
+  progressCache={};showToast(`✅ 「${className(id)}」 ${label}를 초기화했어요`);
   if(document.getElementById('leaderboardPage').classList.contains('active'))openLeaderboard();
   if(document.getElementById('adminPage').classList.contains('active'))renderAdminClasses();
 }
@@ -1955,6 +1962,7 @@ async function openLeaderboard(){
   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{lbClass=b.dataset.c;openLeaderboard();});
   renderLbHint();
   document.getElementById('lbResetBtn').style.display=(leaderboardMode==='weekly'&&lbClass)?'':'none';
+  document.getElementById('lbStreakBtn').style.display=lbClass?'':'none';
   const rows=students.filter(name=>classIdOf(name)===lbClass).map(name=>{
     const p=all[name]||emptyProgress();
     return {name,score:p.totalScore||0,lifetime:p.lifetimeScore||0,badges:(p.badges||[]).length,streak:p.streak||0};
