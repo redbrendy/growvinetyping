@@ -35,6 +35,13 @@ header{
 header h1{font-size:1.45rem;font-weight:900;display:flex;align-items:center;gap:8px;}
 header h1 .sub{font-size:.85rem;font-weight:600;opacity:.85;}
 .header-btns{display:flex;gap:7px;align-items:center;}
+header h1,header .btn,header .sound-toggle{white-space:nowrap;}
+@media(max-width:760px){
+  header{flex-direction:column;align-items:stretch;gap:8px;padding:8px 10px;}
+  header h1{justify-content:center;font-size:1.25rem;}
+  .header-btns{flex-wrap:wrap;justify-content:center;gap:6px;}
+  .header-btns .btn-sm,.header-btns .sound-toggle{padding:6px 11px;font-size:.8rem;}
+}
 
 .btn{padding:7px 16px;border:none;border-radius:20px;cursor:pointer;font-size:.9rem;font-weight:800;transition:all .18s;font-family:inherit;}
 .btn:active{transform:scale(.95);}
@@ -73,6 +80,7 @@ main{flex:1;display:flex;flex-direction:column;padding:14px 13px 8px;gap:11px;ma
 @keyframes mascotBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
 .home-title-block{text-align:center;}
 .home-title{font-size:1.9rem;font-weight:900;color:var(--pk);line-height:1.2;}
+@media(max-width:480px){.home-title{font-size:1.35rem;white-space:nowrap}.mascot-pair{gap:6px}.mascot svg{width:78px;height:86px}}
 .home-sub{font-size:.95rem;color:var(--muted);font-weight:600;margin-top:4px;}
 
 .word-set-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px;}
