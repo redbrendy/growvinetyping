@@ -1413,7 +1413,7 @@ function computeProgress(name, base, events){
   const p={
     totalScore:Math.max(0,weekly),
     lifetimeScore:Math.max(0,lifetime),
-    maxCombo, sets, completedAll4, streak:streakNow, studiedToday:prev===today,
+    maxCombo, sets, completedAll4, streak:streakNow, studiedToday:prev===today, lastDay:prev,
     mascot: prefs.mascot||null,
     badges:[]
   };
@@ -1519,7 +1519,47 @@ async function refreshProgress(name){
   const p=computeProgress(name,base,merged);
   progressCache[name]=p;
   updateSyncBadge();
+  saveSummary(name,p);
   return p;
+}
+
+/* ── 순위용 점수 요약: 학생마다 몇십 글자짜리 요약만 서버에 둔다 ──
+   순위 화면은 전체 기록 대신 이 요약만 읽어서, 학생이 많아도 내려받는 양이 아주 작다. */
+const dayIdx=ts=>Math.floor((ts+9*3600000)/86400000);
+function summaryOf(name,p){
+  return {w:p.totalScore||0,l:p.lifetimeScore||0,b:(p.badges||[]).length,s:p.streak||0,
+    ld:(p.lastDay==null?-1:p.lastDay),wb:boundaryFor(name),at:Date.now()};
+}
+async function saveSummary(name,p){
+  if(!name||!p) return;
+  try{ await fbPut(`/typingApp/summary/${studentKey(name)}.json`,summaryOf(name,p)); }catch(e){}
+}
+// 요약을 지금 기준으로 읽기: 그 뒤에 선생님이 초기화했거나 새 주가 됐으면 이번 주 점수는 0, 연속도 끊겼으면 0
+function fromSummary(name,sm){
+  const sr=Number((classes[classIdOf(name)]||{}).streakResetTs)||0, today=dayIdx(Date.now());
+  const weekly=Number(sm.wb)===boundaryFor(name)?(Number(sm.w)||0):0;
+  let streak=Number(sm.s)||0;
+  if(!(Number(sm.ld)>=today-1) || (sr && sr>Number(sm.at))) streak=0;
+  return {totalScore:weekly,lifetimeScore:Number(sm.l)||0,badgeCount:Number(sm.b)||0,streak};
+}
+async function loadLeaderboardSummary(){
+  const res=await fbGet('/typingApp/summary.json');
+  const all=(res.ok&&res.data)||{}, out={}, missing=[];
+  students.forEach(name=>{
+    if(name===currentStudent&&progressCache[name]){const p=progressCache[name];out[name]={totalScore:p.totalScore||0,lifetimeScore:p.lifetimeScore||0,badgeCount:(p.badges||[]).length,streak:p.streak||0};return;}
+    const sm=all[studentKey(name)];
+    if(sm) out[name]=fromSummary(name,sm); else missing.push(name);
+  });
+  // 요약이 아직 없는 학생(업데이트 전 기록만 있는 학생)은 한 번만 기록을 읽어 요약을 만들어 둔다
+  if(res.ok) for(const name of missing){
+    const key=studentKey(name);
+    const [b,e]=await Promise.all([fbGet(`/typingApp/base/${key}.json`),fbGet(`/typingApp/events/${key}.json`)]);
+    if(!e.ok){out[name]={totalScore:0,lifetimeScore:0,badgeCount:0,streak:0};continue;}
+    const p=computeProgress(name,b.data||null,e.data||{});
+    out[name]={totalScore:p.totalScore||0,lifetimeScore:p.lifetimeScore||0,badgeCount:(p.badges||[]).length,streak:p.streak||0};
+    saveSummary(name,p);
+  }
+  return out;
 }
 async function loadProgressFromCloud(name){ return refreshProgress(name); }
 
@@ -1966,7 +2006,7 @@ async function openLeaderboard(){
   const list=document.getElementById('leaderboardList');
   list.innerHTML='<p style="color:var(--muted);font-weight:700;">불러오는 중...</p>';
   await loadStudentsFromCloud();
-  const all=await loadAllProgress();
+  const all=await loadLeaderboardSummary();
   const ids=lbClassIds();
   if(!lbClass||!ids.includes(lbClass)) lbClass=(currentStudent&&ids.includes(classIdOf(currentStudent)))?classIdOf(currentStudent):ids[0];
   const grades=[...new Set(students.map(gradeOfStu))].sort((a,b)=>(a||9)-(b||9));
@@ -1982,8 +2022,8 @@ async function openLeaderboard(){
   document.getElementById('lbStreakBtn').style.display=inClass?'':'none';
   const pickRow=name=>lbScope==='all'?true:lbScope==='grade'?gradeOfStu(name)===lbGrade:classIdOf(name)===lbClass;
   const rows=students.filter(pickRow).map(name=>{
-    const p=all[name]||emptyProgress();
-    return {name,score:p.totalScore||0,lifetime:p.lifetimeScore||0,badges:(p.badges||[]).length,streak:p.streak||0};
+    const p=all[name]||{};
+    return {name,score:p.totalScore||0,lifetime:p.lifetimeScore||0,badges:p.badgeCount||0,streak:p.streak||0};
   }).sort((a,b)=> leaderboardMode==='lifetime' ? b.lifetime-a.lifetime : b.score-a.score);
   list.innerHTML='';
   if(!rows.length){list.innerHTML='<p style="color:var(--muted);font-weight:700;">여기에 등록된 학생이 없어요 🐾</p>';return;}
@@ -2716,6 +2756,7 @@ async function manualSetScore(name,key){
   const ok=await fbPut(`/typingApp/base/${studentKey(name)}.json`,base);
   saveLocalBase(name,base);
   progressCache[name]=computeProgress(name,base,localEvents(name));
+  await saveSummary(name,progressCache[name]);
   if(currentStudent===name) updateStudentBar();
   showToast(ok?`✏️ ${name} 학생 점수 수정 완료! (이번 주 ${val}점 · 누적 ${lifeVal}점)`
               :`⚠️ 인터넷 문제로 서버 저장에 실패했어요. 다시 시도해 주세요.`);
