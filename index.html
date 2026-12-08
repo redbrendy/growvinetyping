@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌱 워드바인 - 그로바인 단어 놀이터</title>
+<title>🌱 그로바인 워드바인</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -11,8 +11,8 @@
   --pk:#7E57C2; --pk2:#B39DDB; --lv:#9575CD; --lv2:#E8DEF8;
   --yw2:#FFF0B3; --bg:#F7F3FD; --bg2:#EFE8FB; --card:#FFFFFF;
   --text:#3A2A55; --muted:#8A7BA3; --border:#DCCFF0;
-  --f1:#DB9999;--f2:#DDAE87;--f3:#DEC48C;--f4:#A8C48C;
-  --f5:#A8C48C;--f6:#8CBFC6;--f7:#B3A0D6;--f8:#DDA0BC;--f-thumb:#B0B7C0;
+  --f1:#DB9999;--f2:#DDAE87;--f3:#DEC48C;--f4:#9DB2E6;
+  --f5:#9DB2E6;--f6:#8CBFC6;--f7:#B3A0D6;--f8:#DDA0BC;--f-thumb:#B0B7C0;
 }
 body {
   font-family:'Nunito','Malgun Gothic',sans-serif;
@@ -86,7 +86,7 @@ main{flex:1;display:flex;flex-direction:column;padding:14px 13px 8px;gap:11px;ma
 .home-sub{font-size:.95rem;color:var(--muted);font-weight:600;margin-top:4px;}
 
 .word-set-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px;}
-.word-set-card{background:linear-gradient(135deg,#FFF5F8 0%,#F5EEFF 100%);border:2.5px solid var(--border);border-radius:20px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.word-set-card{background:linear-gradient(135deg,#FBF8FF 0%,#F5EEFF 100%);border:2.5px solid var(--border);border-radius:20px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
 .word-set-card:hover{border-color:var(--pk);transform:translateY(-4px) rotate(-.5deg);box-shadow:0 8px 24px rgba(126,87,194,.25);}
 .set-lang-badge{display:inline-block;font-size:.76rem;font-weight:800;padding:2px 11px;border-radius:20px;margin-bottom:7px;}
 .set-lang-badge.ko{background:var(--yw2);color:#8B6914;}
@@ -283,7 +283,7 @@ input:checked+.toggle-slider::before{transform:translateX(24px);}
 
 /* ── 단계 선택 메뉴 ── */
 .stage-menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:6px;}
-.stage-btn{position:relative;background:linear-gradient(135deg,#FFF5F8 0%,#F5EEFF 100%);border:2.5px solid var(--border);border-radius:20px;padding:20px 12px 16px;cursor:pointer;text-align:center;transition:all .2s;font-family:inherit;}
+.stage-btn{position:relative;background:linear-gradient(135deg,#FBF8FF 0%,#F5EEFF 100%);border:2.5px solid var(--border);border-radius:20px;padding:20px 12px 16px;cursor:pointer;text-align:center;transition:all .2s;font-family:inherit;}
 .stage-btn:hover{border-color:var(--pk);transform:translateY(-4px);box-shadow:0 8px 20px rgba(126,87,194,.25);}
 .stage-btn .stage-emoji{font-size:2rem;margin-bottom:6px;}
 .stage-btn .stage-name{font-size:.95rem;font-weight:900;color:var(--text);}
@@ -369,7 +369,7 @@ input:checked+.toggle-slider::before{transform:translateX(24px);}
 </style>
 <style>
 /* 그로바인 보라 — 이 화면에서는 헤더와 배경도 보라로 바뀐다 */
-:root{--gv:#5B3BA0;--gv2:#7E57C2;--gv3:#B39DDB;--gvl:#F4EFFC;--gvb:#DCCFF0;--vine:#4E9A63;--vinel:#E3F4E7;--sun:#FFD66B;--cmbad:#D64545;--cmbadl:#FDE8E8;}
+:root{--gv:#5B3BA0;--gv2:#7E57C2;--gv3:#B39DDB;--gvl:#F4EFFC;--gvb:#DCCFF0;--vine:#C2589C;--vinel:#FBE8F3;--sun:#FFD66B;--cmbad:#D64545;--cmbadl:#FDE8E8;}
 body.cm-mode{background:#F7F3FD;background-image:radial-gradient(circle at 10% 20%,rgba(126,87,194,.10) 0%,transparent 50%),radial-gradient(circle at 90% 80%,rgba(78,154,99,.08) 0%,transparent 50%);}
 body.cm-mode header{background:linear-gradient(135deg,var(--gv2) 0%,var(--gv) 100%);box-shadow:0 4px 20px rgba(91,59,160,.35);}
 body.cm-mode .floaties{display:none;}
@@ -524,13 +524,14 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
 </div>
 
 <header>
-  <h1>🌱 워드바인 <span class="sub">그로바인 단어 놀이터</span></h1>
+  <h1>🌱 그로바인 워드바인</h1>
   <div class="header-btns">
     <button class="sound-toggle" id="soundToggleBtn" onclick="toggleSoundQuick()">🔊 소리 켜짐</button>
     <button class="btn btn-ghost btn-sm" id="fullscreenBtn" onclick="toggleFullscreen()">⛶ 전체화면</button>
     <button class="btn btn-ghost btn-sm" onclick="toggleSettings()">⚙️ 설정</button>
     <button class="btn btn-ghost btn-sm" onclick="openLeaderboard()">🏆 순위</button>
     <button class="btn btn-ghost btn-sm" onclick="goHome()">🏠 홈</button>
+    <button class="btn btn-ghost btn-sm" id="loginBtn" onclick="showStudentPicker()">🔑 로그인</button>
     <button class="btn btn-white btn-sm" onclick="openAdmin()">관리자</button>
   </div>
 </header>
@@ -550,17 +551,17 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
         <svg class="gv-hero-art" viewBox="0 0 360 170" role="img" aria-label="화분에서 알파벳 잎이 달린 덩굴이 자라는 그림" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="gvPot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9575CD"/><stop offset="1" stop-color="#5B3BA0"/></linearGradient>
-            <linearGradient id="gvLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD19E"/><stop offset="1" stop-color="#4E9A63"/></linearGradient>
-            <symbol id="gvL" viewBox="-22 -14 44 28"><path d="M-21 0 Q-6 -15 21 0 Q-6 15 -21 0Z" fill="url(#gvLeaf)"/><path d="M-17 0 Q0 -2 17 0" stroke="#E3F4E7" stroke-width="1.6" fill="none" opacity=".7"/></symbol>
+            <linearGradient id="gvLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B0F2"/><stop offset="1" stop-color="#7E57C2"/></linearGradient>
+            <symbol id="gvL" viewBox="-22 -14 44 28"><path d="M-21 0 Q-6 -15 21 0 Q-6 15 -21 0Z" fill="url(#gvLeaf)"/><path d="M-17 0 Q0 -2 17 0" stroke="#FFE9A8" stroke-width="1.6" fill="none" opacity=".7"/></symbol>
           </defs>
           <!-- 반짝이 -->
           <g fill="#FFD66B"><path d="M38 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M318 30l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z"/><circle cx="300" cy="120" r="3"/><circle cx="62" cy="110" r="2.5"/></g>
           <!-- 덩굴 줄기 -->
-          <path d="M180 132 C178 108 150 100 146 80 C142 58 170 50 176 34 C180 22 172 14 164 12" stroke="#4E9A63" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M176 104 C196 98 214 86 222 70 C230 54 246 50 256 56" stroke="#4E9A63" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M150 88 C132 84 118 72 112 58" stroke="#4E9A63" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <path d="M256 56 q10 4 6 13 q-4 8 -12 3" stroke="#4E9A63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M112 58 q-10 -2 -9 -11 q2 -7 9 -4" stroke="#4E9A63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M180 132 C178 108 150 100 146 80 C142 58 170 50 176 34 C180 22 172 14 164 12" stroke="#6A4BB0" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M176 104 C196 98 214 86 222 70 C230 54 246 50 256 56" stroke="#6A4BB0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M150 88 C132 84 118 72 112 58" stroke="#6A4BB0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M256 56 q10 4 6 13 q-4 8 -12 3" stroke="#6A4BB0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M112 58 q-10 -2 -9 -11 q2 -7 9 -4" stroke="#6A4BB0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           <!-- 알파벳 잎 -->
           <g font-family="Nunito,'Malgun Gothic',sans-serif" font-weight="900" font-size="19" fill="#fff" text-anchor="middle">
             <g transform="translate(120 74) rotate(-25)"><use href="#gvL" x="-30" y="-19" width="60" height="38"/><text y="6.5" transform="rotate(25)">A</text></g>
@@ -579,7 +580,7 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
           <ellipse cx="158" cy="154" rx="4.5" ry="2.6" fill="#FFB3C6" opacity=".8"/><ellipse cx="202" cy="154" rx="4.5" ry="2.6" fill="#FFB3C6" opacity=".8"/>
         </svg>
         <div class="home-title-block">
-          <div class="home-title">워드바인</div>
+          <div class="home-title"><small style="display:block;font-size:.5em;color:var(--gv2);letter-spacing:2px;">그로바인</small>워드바인</div>
           <div class="home-sub">그로바인 단어 놀이터 🌱 단어가 쑥쑥 자라요!</div>
         </div>
       </div>
@@ -588,14 +589,13 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
   <div class="card student-bar">
     <div id="studentBarInfo" style="font-weight:800;"></div>
     <div style="display:flex;gap:7px;flex-wrap:wrap;">
-      <button class="btn btn-sm" style="background:var(--lv2);color:#5B3BA0;" onclick="showStudentPicker()">🙋 학생 바꾸기</button>
       <button class="btn btn-sm" style="background:var(--yw2);color:#8B6914;" onclick="openLeaderboard()">🏆 순위 보기</button>
       <button class="btn btn-sm" style="background:var(--bg2);" onclick="openBadgesPage()">🎖 내 배지</button>
     </div>
   </div>
   <div class="card" style="padding:12px;">
     <button class="cm-entry" type="button" onclick="cmOpen()"><span class="ic">📘</span><span><b>교육부 지정 800단어</b><span>청크 마스터 · 단어와 회화 표현을 하루 한 Day씩</span></span><span class="go">공부하러 가기 ▶</span></button>
-    <button class="cm-entry" type="button" onclick="tsOpen()" style="margin-top:10px;background:linear-gradient(135deg,#4E9A63,#2F7A48)"><span class="ic">🎤</span><span><b>토셀 스피킹</b><span>상황 보고 말하기 · Week 1~8</span></span><span class="go">말하러 가기 ▶</span></button>
+    <button class="cm-entry" type="button" onclick="tsOpen()" style="margin-top:10px;background:linear-gradient(135deg,#C2589C,#9C3F7E)"><span class="ic">🎤</span><span><b>토셀 스피킹</b><span>상황 보고 말하기 · Week 1~8</span></span><span class="go">말하러 가기 ▶</span></button>
   </div>
   <div class="card">
     <div class="card-title">📚 단어 세트 선택</div>
@@ -606,8 +606,9 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
 <!-- ══ 학생 선택 ══ -->
 <div id="studentPickPage" class="page">
   <div class="card">
-    <div class="card-title" style="font-size:1.6rem;">🙋 누구인가요?</div>
-    <div style="font-size:1rem;font-weight:800;color:var(--muted);margin-bottom:12px;">자기 이름을 정확히 골라주세요!</div>
+    <div class="card-title" style="font-size:1.6rem;">🔑 로그인 — 누구인가요?</div>
+    <div style="font-size:1rem;font-weight:800;color:var(--muted);margin-bottom:12px;">자기 이름을 골라 주세요! 이 기기는 다른 이름으로 바꾸기 전까지 이 이름으로 계속 공부해요.</div>
+    <div id="pickClassTabs" class="lb-class-tabs"></div>
     <div id="studentPickGrid" class="word-set-grid"></div>
     <div style="margin-top:10px;color:var(--muted);font-size:.85rem;">* 학생 명단이 없다면 관리자 메뉴 &gt; 학생 관리에서 추가해 주세요.</div>
     <button class="btn btn-ghost btn-sm" style="margin-top:10px;background:var(--bg2);color:var(--text);" onclick="goHome()">🏠 취소하고 홈으로</button>
@@ -711,6 +712,11 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
     <div class="lang-tabs" style="margin-bottom:10px;">
       <button class="lang-tab active" id="lbTabWeekly" onclick="setLeaderboardMode('weekly')">📅 이번 주 순위</button>
       <button class="lang-tab" id="lbTabLifetime" onclick="setLeaderboardMode('lifetime')">🏅 누적 순위</button>
+    </div>
+    <div class="lang-tabs" style="margin-bottom:8px;">
+      <button class="lang-tab" id="lbScopeAll" onclick="setLbScope('all')">🌍 전체</button>
+      <button class="lang-tab active" id="lbScopeClass" onclick="setLbScope('class')">🏫 반별</button>
+      <button class="lang-tab" id="lbScopeGrade" onclick="setLbScope('grade')">🎒 학년별</button>
     </div>
     <div id="lbClassTabs" class="lb-class-tabs"></div>
     <div id="lbModeHint" style="font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:10px;"></div>
@@ -1056,7 +1062,7 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
 /* ── 파티클 ── */
 (function(){
   const wrap=document.getElementById('floaties');
-  const colors=['#B39DDB','#C8A2F0','#87CEAB','#FFD166','#A0D4FF'];
+  const colors=['#B39DDB','#C8A2F0','#F7B6D2','#FFD166','#A0D4FF'];
   for(let i=0;i<18;i++){
     const el=document.createElement('div');el.className='floaty';
     const size=12+Math.random()*28;
@@ -1292,10 +1298,13 @@ const NO_CLASS='_none';
 let classes=lsGet('typingClasses',{})||{};
 let classOf=lsGet('typingClassOf',{})||{};
 async function loadClasses(){
-  const [c,o]=await Promise.all([fbGet('/typingApp/classes.json'),fbGet('/typingApp/classOf.json')]);
+  const [c,o,g]=await Promise.all([fbGet('/typingApp/classes.json'),fbGet('/typingApp/classOf.json'),fbGet('/typingApp/gradeOf.json')]);
   if(c.ok){classes=c.data||{};lsSet('typingClasses',classes);}
+  if(g.ok){gradeOf=g.data||{};lsSet('typingGradeOf',gradeOf);}
   if(o.ok){classOf=o.data||{};lsSet('typingClassOf',classOf);}
 }
+let gradeOf=lsGet('typingGradeOf',{})||{};
+function gradeOfStu(name){return Number(gradeOf[studentKey(name)])||0;}
 function classIdOf(name){const id=classOf[studentKey(name)];return id&&classes[id]?id:NO_CLASS;}
 function className(id){return id===NO_CLASS?'반 미지정':((classes[id]||{}).name||'반');}
 function boundaryFor(name){const c=classes[classIdOf(name)];return c&&c.resetTs?Number(c.resetTs):getLastResetBoundary(new Date());}
@@ -1654,6 +1663,17 @@ function renderAdminClasses(){
       <button class="btn btn-sm" style="background:#FFEDD5;color:#C2410C;" onclick="askClassReset('${id}','streak')">🔥 연속 초기화</button>
       ${id===NO_CLASS?'':`<button class="btn btn-sm" style="background:var(--bg);color:var(--muted);" onclick="deleteClass('${id}')">🗑</button>`}</span></div>`}).join('');
 }
+async function setStudentGrade(name,g){
+  const key=studentKey(name);g=Number(g)||0;
+  if(g)gradeOf[key]=g;else delete gradeOf[key];lsSet('typingGradeOf',gradeOf);
+  const ok=await fbPut(`/typingApp/gradeOf/${key}.json`,g||null);
+  showToast(ok?`✅ ${name} → ${g?g+'학년':'학년 미정'}`:'⚠️ 저장하지 못했어요. 인터넷을 확인해 주세요.');
+}
+function gradeSelectHtml(name){
+  const cur=gradeOfStu(name);
+  return `<select onchange="setStudentGrade(${JSON.stringify(name).replace(/"/g,'&quot;')},this.value)" style="padding:5px 6px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-weight:700;">`+
+    [0,1,2,3,4,5,6].map(g=>`<option value="${g}"${g===cur?' selected':''}>${g?g+'학년':'학년?'}</option>`).join('')+`</select>`;
+}
 function classSelectHtml(name){
   const cur=classIdOf(name);
   return `<select onchange="setStudentClass(${JSON.stringify(name).replace(/"/g,'&quot;')},this.value)" style="padding:5px 6px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-weight:700;">`+
@@ -1666,8 +1686,8 @@ function renderAdminStudentList(){
   if(!students.length){list.innerHTML='<p style="color:var(--muted);font-weight:700;padding:7px;">등록된 학생이 없어요 🐾</p>';return;}
   students.forEach((name,i)=>{
     const row=document.createElement('div');
-    row.style.cssText='display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:8px 13px;';
-    row.innerHTML=`<span style="font-weight:800;">🙋 ${name}</span><span style="display:flex;gap:6px;align-items:center;">${classSelectHtml(name)}<button class="btn btn-sm" style="background:var(--lv2);color:#5B3BA0;" onclick="renameStudent(${i})">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteStudent(${i})">🗑</button></span>`;
+    row.style.cssText='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:8px 13px;';
+    row.innerHTML=`<span style="font-weight:800;white-space:nowrap;">🙋 ${name}</span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">${gradeSelectHtml(name)}${classSelectHtml(name)}<button class="btn btn-sm" style="background:var(--lv2);color:#5B3BA0;" onclick="renameStudent(${i})">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteStudent(${i})">🗑</button></span>`;
     list.appendChild(row);
   });
 }
@@ -1798,7 +1818,13 @@ function showStageComplete(p,info){
   showPage('resultPage');
 }
 
+function updateLoginBtn(){
+  const b=document.getElementById('loginBtn');if(!b)return;
+  b.textContent=currentStudent?`🙋 ${currentStudent}`:'🔑 로그인';
+  b.title=currentStudent?'눌러서 다른 이름으로 로그인':'이름을 골라 로그인';
+}
 function updateStudentBar(){
+  updateLoginBtn();
   const el=document.getElementById('studentBarInfo');
   if(!el) return;
   if(!currentStudent){el.textContent='🙋 먼저 학생을 선택해 주세요!';return;}
@@ -1865,12 +1891,14 @@ function setLeaderboardMode(mode){
   document.getElementById('lbTabLifetime').classList.toggle('active',mode==='lifetime');
   openLeaderboard();
 }
-let lbClass=null;
+let lbClass=null,lbScope='class',lbGrade=null;
+function setLbScope(sc){lbScope=sc;['All','Class','Grade'].forEach(k=>document.getElementById('lbScope'+k).classList.toggle('active',sc===k.toLowerCase()));openLeaderboard();}
 function lbClassIds(){const ids=classList();if(students.some(n=>classIdOf(n)===NO_CLASS))ids.push(NO_CLASS);return ids;}
 function fmtKst(ts){const d=new Date(Number(ts)+9*3600000);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;}
 function renderLbHint(){
   const el=document.getElementById('lbModeHint');if(!el)return;
   if(leaderboardMode!=='weekly'){el.textContent='지금까지 모은 전체 점수예요. 초기화되지 않아요!';return;}
+  if(lbScope!=='class'){el.textContent='이번 주 점수는 반마다 선생님이 초기화한 뒤로 모은 점수예요.';return;}
   const c=classes[lbClass];
   el.textContent=c&&c.resetTs?`${fmtKst(c.resetTs)}에 선생님이 초기화한 뒤로 모은 점수예요.`:'선생님이 초기화하기 전까지 이번 주 점수가 쌓여요.';
 }
@@ -1912,24 +1940,31 @@ async function openLeaderboard(){
   const all=await loadAllProgress();
   const ids=lbClassIds();
   if(!lbClass||!ids.includes(lbClass)) lbClass=(currentStudent&&ids.includes(classIdOf(currentStudent)))?classIdOf(currentStudent):ids[0];
+  const grades=[...new Set(students.map(gradeOfStu))].sort((a,b)=>(a||9)-(b||9));
+  if(lbGrade===null||!grades.includes(lbGrade)) lbGrade=(currentStudent&&grades.includes(gradeOfStu(currentStudent)))?gradeOfStu(currentStudent):grades[0];
   const tabs=document.getElementById('lbClassTabs');
-  tabs.innerHTML=ids.length>1?ids.map(id=>`<button class="lang-tab${id===lbClass?' active':''}" data-c="${id}">${escHtml(className(id))}</button>`).join(''):'';
-  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{lbClass=b.dataset.c;openLeaderboard();});
+  if(lbScope==='class') tabs.innerHTML=ids.map(id=>`<button class="lang-tab${id===lbClass?' active':''}" data-c="${id}">${escHtml(className(id))}</button>`).join('');
+  else if(lbScope==='grade') tabs.innerHTML=grades.map(g=>`<button class="lang-tab${g===lbGrade?' active':''}" data-g="${g}">${g?g+'학년':'학년 미정'}</button>`).join('');
+  else tabs.innerHTML='';
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.c)lbClass=b.dataset.c;else lbGrade=Number(b.dataset.g);openLeaderboard();});
   renderLbHint();
-  document.getElementById('lbResetBtn').style.display=(leaderboardMode==='weekly'&&lbClass)?'':'none';
-  document.getElementById('lbStreakBtn').style.display=lbClass?'':'none';
-  const rows=students.filter(name=>classIdOf(name)===lbClass).map(name=>{
+  const inClass=lbScope==='class'&&lbClass;
+  document.getElementById('lbResetBtn').style.display=(leaderboardMode==='weekly'&&inClass)?'':'none';
+  document.getElementById('lbStreakBtn').style.display=inClass?'':'none';
+  const pickRow=name=>lbScope==='all'?true:lbScope==='grade'?gradeOfStu(name)===lbGrade:classIdOf(name)===lbClass;
+  const rows=students.filter(pickRow).map(name=>{
     const p=all[name]||emptyProgress();
     return {name,score:p.totalScore||0,lifetime:p.lifetimeScore||0,badges:(p.badges||[]).length,streak:p.streak||0};
   }).sort((a,b)=> leaderboardMode==='lifetime' ? b.lifetime-a.lifetime : b.score-a.score);
   list.innerHTML='';
-  if(!rows.length){list.innerHTML='<p style="color:var(--muted);font-weight:700;">이 반에 등록된 학생이 없어요 🐾</p>';return;}
+  if(!rows.length){list.innerHTML='<p style="color:var(--muted);font-weight:700;">여기에 등록된 학생이 없어요 🐾</p>';return;}
   rows.forEach((r,i)=>{
     const medal=['🥇','🥈','🥉'][i]||`${i+1}.`;
     const row=document.createElement('div');row.className='leaderboard-row'+(r.name===currentStudent?' me':'');
     const main = leaderboardMode==='lifetime' ? r.lifetime : r.score;
     const subLabel = leaderboardMode==='lifetime' ? `이번 주 ${r.score}점` : `누적 ${r.lifetime}점`;
-    row.innerHTML=`<span>${medal} ${r.name}${r.streak>=2?` <small style="color:#EA580C;font-weight:900;">🔥${r.streak}일</small>`:''}</span><span style="text-align:right;">⭐${main}점 · 🎖${r.badges}개<br><span style="font-size:.75rem;color:var(--muted);font-weight:700;">${subLabel}</span></span>`;
+    const tag=lbScope==='class'?'':` <small style="color:var(--muted);font-weight:700;">${escHtml(lbScope==='all'?className(classIdOf(r.name)):className(classIdOf(r.name)))}${lbScope==='all'&&gradeOfStu(r.name)?' · '+gradeOfStu(r.name)+'학년':''}</small>`;
+    row.innerHTML=`<span>${medal} ${r.name}${tag}${r.streak>=2?` <small style="color:#EA580C;font-weight:900;">🔥${r.streak}일</small>`:''}</span><span style="text-align:right;">⭐${main}점 · 🎖${r.badges}개<br><span style="font-size:.75rem;color:var(--muted);font-weight:700;">${subLabel}</span></span>`;
     list.appendChild(row);
   });
 }
@@ -2104,10 +2139,18 @@ function showStudentPicker(){
     if(document.getElementById('studentPickPage').classList.contains('active')) renderStudentPickGrid();
   });
 }
+let pickClass=null;
 function renderStudentPickGrid(){
   const grid=document.getElementById('studentPickGrid');grid.innerHTML='';
+  const ids=lbClassIds(),tabs=document.getElementById('pickClassTabs');
+  if(ids.length>1){
+    if(!pickClass||!(pickClass==='all'||ids.includes(pickClass)))pickClass=(currentStudent&&ids.includes(classIdOf(currentStudent)))?classIdOf(currentStudent):'all';
+    tabs.innerHTML=[['all','전체'],...ids.map(id=>[id,className(id)])].map(([id,n])=>`<button class="lang-tab${id===pickClass?' active':''}" data-c="${id}">${escHtml(n)}</button>`).join('');
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{pickClass=b.dataset.c;renderStudentPickGrid();});
+  }else{tabs.innerHTML='';pickClass='all';}
+  const shown=students.filter(n=>pickClass==='all'||classIdOf(n)===pickClass);
   if(!students.length){grid.innerHTML='<p style="color:var(--muted);font-size:.95rem;grid-column:1/-1;font-weight:700;">등록된 학생이 없어요 🐾<br>관리자 메뉴 &gt; 학생 관리에서 추가해 주세요!</p>';return;}
-  students.forEach(name=>{
+  shown.forEach(name=>{
     const card=document.createElement('div');card.className='word-set-card';card.style.textAlign='center';
     card.style.padding='22px 16px';
     card.innerHTML=`<div style="font-size:2.6rem;line-height:1;">🙋</div><div style="font-size:1.75rem;font-weight:900;margin-top:8px;color:var(--text);letter-spacing:1px;">${name}</div>`;
