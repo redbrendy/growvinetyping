@@ -924,6 +924,10 @@ body.cm-mode .now-playing-bar{background:linear-gradient(135deg,var(--gv2),var(-
 
 
 <div id="adminPage" class="page">
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+    <div><div class="card-title" style="margin-bottom:4px;">🌏 라라쌤 공부방</div><div style="font-size:.85rem;color:var(--muted);font-weight:700;">청크마스터 Phase 1 · 일본어 / 이탈리아어 (관리자 전용)</div></div>
+    <a class="btn btn-primary btn-sm" href="lara.html" style="text-decoration:none;">열기 →</a>
+  </div>
   <div class="card">
     <div class="card-title">⚙️ 관리자 — 단어 세트 관리</div>
     <div style="background:var(--bg2);border-radius:15px;padding:14px;border:2px solid var(--border);margin-bottom:14px;">
@@ -2689,6 +2693,7 @@ async function checkAdminPw(){
     return;
   }
   document.getElementById('adminModal').classList.remove('show');
+  try{sessionStorage.setItem('growvineAdmin','1');}catch(e){}
   showPage('adminPage');
   showToast('☁️ 최신 자료를 불러오는 중...');
   await Promise.all([loadWordSetsFromCloud(), loadStudentsFromCloud()]);
